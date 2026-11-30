@@ -1,7 +1,14 @@
 import type { MsgFn } from "@lit/localize";
 
+/**
+ * How the canvas (or a container) arranges its nodes: "freeform" places each node at its
+ * `pos`, "flow" lays them out in `order` as block or inline boxes, "flex" and "grid" use the
+ * flex or grid settings. Containers apply styles for "flex" and "grid" only. The data block
+ * format is in `schemas/builder-state.schema.json`.
+ */
 export type LayoutMode = "freeform" | "flow" | "flex" | "grid";
 
+/** Placement of a node in a grid: at the top level in grid layout, or inside a grid container. `area` wins over the numbers. */
 export type GridPlacement = {
   area?: string;
   colStart?: number;
@@ -20,22 +27,35 @@ export type FlexItemSettings = {
   alignSelf?: "auto" | "flex-start" | "center" | "flex-end" | "stretch" | "baseline";
 };
 
+/** A placed component or container, as the data block stores it. */
 export type BuilderNode = {
+  /** Unique in the whole tree. */
   id: string;
+  /** A key of `ComponentRegistry` ("h1", "paragraph", "image", …), or "container" with `isContainer`. */
   type: string;
+  /** The component's settings, such as `content`, `color` or `src`; `{}` for a container. Documents may leave it out. */
   data: Record<string, unknown>;
 
+  /** Freeform layout: pixels from the top left of the canvas. */
   pos?: { x: number; y: number };
+  /** Freeform layout: stacking order. */
   zIndex?: number;
 
+  /** Position among its siblings in flow, flex and grid layout and inside containers. */
   order?: number;
+  /** Flow layout: "inline" nodes share a line with neighbouring inline nodes, at the top level and in flow containers, on the canvas as in the generated HTML. */
   display?: "block" | "inline";
 
+  /** Overrides for a child of a flex container. */
   flexItem?: FlexItemSettings;
+  /** Placement in grid layout or in a grid container. Dragging changes only `order`, so a node with `colStart` and `rowStart` keeps its cell. */
   grid?: GridPlacement;
 
+  /** The nodes of a container. */
   children?: BuilderNode[];
+  /** Marks a container; the canvas draws a node of type "container" only with this set. */
   isContainer?: boolean;
+  /** Layout of a container's children (default "flex"); "flow" adds no styles, so block children stack and inline children share a line on a flow page. */
   containerLayout?: LayoutMode;
   containerFlexSettings?: FlexSettings;
   containerGridSettings?: GridSettings;
@@ -44,17 +64,25 @@ export type BuilderNode = {
 
 export type CodeTab = "html" | "css" | "combined";
 
+/** Flex layout of the canvas or a container. */
 export type FlexSettings = {
   direction?: "row" | "column";
+  /** A `justify-content` value, such as "flex-start", "center" or "space-between". */
   justify?: string;
+  /** An `align-items` value, such as "stretch", "center" or "baseline". */
   align?: string;
+  /** A CSS length, such as "12px". */
   gap?: string;
   wrap?: "nowrap" | "wrap";
 };
 
+/** Grid layout of the canvas or a container. */
 export type GridSettings = {
+  /** A `grid-template-columns` value, such as "repeat(3, 1fr)" or "1fr 280px". */
   columns?: string;
+  /** A `grid-auto-rows` value, such as "auto" or "160px". */
   rows?: string;
+  /** A CSS length, such as "12px". */
   gap?: string;
   autoFlow?: "row" | "column" | "row dense" | "column dense";
   justifyItems?: "start" | "center" | "end" | "stretch";

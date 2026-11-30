@@ -38,5 +38,6 @@ export async function mount(editing: boolean, transform: (html: string) => strin
 export function cleanup() {
   stage.innerHTML = "";
   stage.removeAttribute("lang");
+  stage.removeAttribute("dir");
   document.designMode = "off";
 }

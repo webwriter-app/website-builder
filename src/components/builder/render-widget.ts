@@ -27,16 +27,19 @@ export function renderBuilderSettings(host: WebwriterWebsiteBuilder) {
             <sl-details summary=${host.msg("Canvas")}>
               ${renderLayersPanel(host)}
 
-              <div class="settings-row">
-                <sl-button
-                  size="small"
-                  variant="default"
-                  @click=${host._confirmReset}
-                  style="margin-left:auto;"
-                >
-                  ${host.msg("Reset Canvas")}
-                </sl-button>
-              </div>
+              <!-- Resetting deletes every node, so students get it only when they may delete -->
+              ${host.isAuthorMode() || host.allowDeleteInStudent ? html`
+                <div class="settings-row">
+                  <sl-button
+                    size="small"
+                    variant="default"
+                    @click=${host._confirmReset}
+                    style="margin-left:auto;"
+                  >
+                    ${host.msg("Reset Canvas")}
+                  </sl-button>
+                </div>
+              ` : nothing}
 
               <div
                 style="margin-top:0.5rem;font-size:0.78rem;color:var(--sl-color-neutral-600);

@@ -48,29 +48,25 @@ import { IconDialogHandlers } from "../components/builder/icon-dialog-handlers";
 
 import { WwIconPicker } from "../components/builder/icon-picker";
 
+// Contributors: to add a component that can be placed on the canvas, add a file implementing
+// `BuilderComponent` under `src/components/` and register it under its type name (for example
+// "h1") in `src/components/registry.ts`. The type is what the document stores for a placed node.
+
 /**
- * Build, explore and understand static websites with different layouts (Freeform, Flow, Flex, Grid).
+ * A canvas for lessons on how web pages are laid out: students place headings, text, images,
+ * media, icons, buttons, links and nested containers, switch between four CSS layouts (freeform
+ * with absolute positions, flow, flex, grid) and read the HTML and CSS the page generates. Use
+ * it to let students build, rearrange or complete a page; it is not a general HTML editor.
+ * The page and what students may change are one JSON data block,
+ * `<script type="application/json" slot="data">`, the widget's only child. Without it the
+ * canvas starts empty in freeform layout.
  *
- * To add a component that authors can place on the canvas, add a file implementing
- * `BuilderComponent` under `src/components/` and register it under its type name
- * (for example "h1") in `src/components/registry.ts`. The type is what the document
- * stores for a placed node.
- *
- * Keyboard: Tab reaches each placed element, Enter or Space selects it (Shift adds to the
- * selection) and Enter opens a selected container. Arrow keys nudge by one pixel in freeform
- * layout, Alt with an arrow key moves one place in flow, flex and grid layout, Delete removes,
- * Escape closes menus, leaves a container or clears the selection. Hold G for the grid, T to
- * hide the toolbar, A to use the elements. Touch devices get a bar for delete, grid and interact.
- *
- * Theme: text follows `--ww-text-color` and `--ww-font-family`, accents `--ww-theme-accent-1`.
- * Print: controls are hidden, the canvas prints as it is, an empty canvas prints a short note.
- *
- * Conversions: exports the page as a standalone HTML document (`text/html`) and the whole builder
- * state as `.json`, which imports again without loss. HTML cannot be imported, and uploaded media
- * without a public address is left out of the HTML. Signal `html`: the generated page markup.
- *
+ * @data {schemas/builder-state.schema.json} - The page: its layout, the placed nodes, and what students may do.
  * @part canvas - The area the page is built on.
  * @part code - The panel with the generated HTML and CSS.
+ * @cssprop --ww-text-color - Text color of the controls (WebWriter theme).
+ * @cssprop --ww-font-family - Font of the controls (WebWriter theme); placed text keeps its own font.
+ * @cssprop --ww-theme-accent-1 - Accent color of selection outlines and the toolbar (WebWriter theme).
  */
 @customElement("webwriter-website-builder")
 export class WebwriterWebsiteBuilder extends LitElementWw {
@@ -87,6 +83,11 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
     ".json": "importJson",
   };
 
+  static signals = {
+    /** The HTML of the page as the code panel shows it, without the CSS; it follows every change. Not stored in the document; empty while the widget is not in one. */
+    html: { shape: "string", label: { _: "Page HTML" } },
+  };
+
   static actions = {
     configureBuilder: { label: (widget: { msg: MsgFn }) => widget.msg("Builder settings") },
     // Keys of the canvas: hidden, they only run from the keyboard.
@@ -100,12 +101,14 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
     moveLater: { shortcut: ["Alt+ArrowDown", "Alt+ArrowRight"], hidden: true },
   };
 
+  /** @internal Loads the translations of the widget's controls. */
   localize = localizer(this, {
     sourceLocale,
     targetLocales,
     load: (locale) => import(`../../localization/generated/${locale}.ts`),
     drawer: true,
   });
+  /** @internal Translates a message of the widget's controls. */
   public readonly msg = this.localize.msg;
 
   #permissions = new Permissions(this);
@@ -155,7 +158,7 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
   @state() accessor gridKeyPressed = false;
   /** @internal Whether the hide toolbar key ("T") is currently pressed */
   @state() accessor toolbarKeyHidden = false;
-  /** Whether the grid overlay should be shown all the time */
+  /** @internal Whether the grid overlay should be shown all the time (`showGrid` in the data block) */
   @state() accessor showGrid = false;
   /** @internal The size of the overlay grid */
   gridSize = 20;
@@ -180,7 +183,7 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
     flex: true,
     grid: true,
   };
-  /** @internal Which code tabs to show in fullscreen mode */
+  /** @internal Which tabs the code panel offers */
   @state() accessor visibleCodeTabs: Record<CodeTab, boolean> = {
     combined: true,
     html: true,
@@ -204,10 +207,13 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
   @state() accessor allComponentsQuery = "";
 
   // ─── Student drawer ───────────────────────────────────────────────────────
+  /** @internal Whether the component settings drawer is open in student mode */
   @state() accessor _studentDrawerOpen = false;
 
   // ─── Code panel ──────────────────────────────────────────────────────────
+  /** @internal Whether the code panel is open */
   @state() accessor _codePanelOpen = false;
+  /** @internal The code tab the code panel shows */
   _codeTab: CodeTab = "html";
   private _wasFullscreen = false;
 
@@ -243,7 +249,7 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
   #versionCount = 0;
   #connected = signal(false);
   #publishedFor = "";
-  /** The generated page markup, exported when read (empty while disconnected). */
+  /** @internal The readable signals that `static signals` declares; the HTML is generated when read. */
   signals = { html: computed(() => (this.#version.get(), this.#connected.get() ? this._generateExport().html : "")) };
 
   #listeners?: AbortController;
@@ -286,6 +292,7 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
 
   // ─── Actions ─────────────────────────────────────────────────────────────
 
+  /** Opens the settings dialog of the author: canvas and layers, which layouts and code tabs are offered, and what students may do. */
   configureBuilder() {
     const dialog = this.renderRoot.querySelector<HTMLDialogElement>("#builder-settings");
     if (dialog && !dialog.open) dialog.showModal();
@@ -313,11 +320,17 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
     this.deleteSelectedNode();
   }
 
+  /** Arrow Up: moves the selected node up by one pixel in freeform layout. */
   nudgeUp() { return this.keyboard.nudge(0, -1); }
+  /** Arrow Down: moves the selected node down by one pixel in freeform layout. */
   nudgeDown() { return this.keyboard.nudge(0, 1); }
+  /** Arrow Left: moves the selected node left by one pixel in freeform layout. */
   nudgeLeft() { return this.keyboard.nudge(-1, 0); }
+  /** Arrow Right: moves the selected node right by one pixel in freeform layout. */
   nudgeRight() { return this.keyboard.nudge(1, 0); }
+  /** Alt with Arrow Up or Left: moves the selected node one place earlier in flow, flex and grid layout. */
   moveEarlier() { return this.keyboard.move(-1); }
+  /** Alt with Arrow Down or Right: moves the selected node one place later in flow, flex and grid layout. */
   moveLater() { return this.keyboard.move(1); }
 
   /** Exports the built page as a standalone HTML document. */
@@ -354,28 +367,28 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
       : this.orderedNodes;
   }
 
-  /** Set the freeform or ordered nodes array, depending on the current layout mode */
+  /** @internal Set the freeform or ordered nodes array, depending on the current layout mode */
   setActiveNodes(next: BuilderNode[]) {
     if (this.layoutMode === "freeform") this.freeformNodes = next;
     else this.orderedNodes = next;
     this.requestUpdate();
   }
 
-  /** Sets the order attribute of each node to its position in the array */
+  /** @internal Sets the order attribute of each node to its position in the array */
   normalizeOrder() {
     this.setActiveNodes(normalizeOrder(this.activeNodes));
   }
 
   // ─── Selection helpers (used by controllers) ─────────────────────────────
 
-  /** Select a node based on its id */
+  /** @internal Select a node based on its id */
   selectNodeId(id: string) {
     this.selectedNodeId = id;
     this._maybeOpenStudentDrawerOnSelect();
     this.requestUpdate();
   }
 
-  /** Clear the selection of nodes */
+  /** @internal Clear the selection of nodes */
   clearSelection() {
     this.selectedNodeId = null;
     this.selectedIds = new Set();
@@ -384,18 +397,18 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
     this.requestUpdate();
   }
 
-  /** Get the BuilderNode object of the selected node, if a node is selected */
+  /** @internal Get the BuilderNode object of the selected node, if a node is selected */
   getSelectedNode(): BuilderNode | null {
     if (!this.selectedNodeId) return null;
     return findNodeById(this.activeNodes, this.selectedNodeId) ?? null;
   }
 
-  /** Update the node with given id using a (partial) BuilderNode object */
+  /** @internal Update the node with given id using a (partial) BuilderNode object */
   updateNode(id: string, patch: Partial<BuilderNode>) {
     this.setActiveNodes(updateNodeById(this.activeNodes, id, patch));
   }
 
-  /** Delete the selected node */
+  /** @internal Delete the selected node */
   deleteSelectedNode() {
     const id = this.selectedNodeId;
     if (!id) return;
@@ -413,7 +426,7 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
     else super.focus(options);
   }
 
-  /** Blur the active element */
+  /** @internal Blur the active element */
   blurActive() {
     const root = this.renderRoot as ShadowRoot;
     (root.activeElement as HTMLElement | null)?.blur();
@@ -423,33 +436,33 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
     root.querySelector<HTMLElement>(".layout")?.focus({ preventScroll: true });
   }
 
-  /** Returns whether the focus is currently on an element that accepts typing text */
+  /** @internal Returns whether the focus is currently on an element that accepts typing text */
   isEditingWithinComponent(): boolean {
     return isEditingWithin(this);
   }
 
-  /** Returns whether the event target is an "interactive" element, that requires clicking for interaction */
+  /** @internal Returns whether the event target is an "interactive" element, that requires clicking for interaction */
   isInteractiveTarget(target: EventTarget | null): boolean {
     return isInteractive(target);
   }
 
-  /** Returns whether the interact key is pressed */
+  /** @internal Returns whether the interact key is pressed */
   allowInteractEvent(): boolean {
     return this.interactKeyPressed;
   }
 
-  /** Whether the widget is currently in author mode (contenteditable) */
+  /** @internal Whether the widget is currently in author mode (contenteditable) */
   isAuthorMode() {
     return this.#permissions.editing;
   }
-  /** Whether the widget is currently in student mode */
+  /** @internal Whether the widget is currently in student mode */
   isStudentMode() {
     return !this.#permissions.editing;
   }
 
   // ─── Grid helpers (used by DragController) ───────────────────────────────
 
-  /** Get grid placement from pointer position */
+  /** @internal Get grid placement from pointer position */
   gridPlacementFromPointer(
     root: HTMLElement,
     clientX: number,
@@ -460,7 +473,7 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
 
   // ─── Code tab visibility ──────────────────────────────────────────────────
 
-  /** Set visibility of the code tab */
+  /** @internal Set visibility of the code tab */
   setCodeTabVisible(tab: CodeTab, visible: boolean) {
     const next = { ...this.visibleCodeTabs, [tab]: visible };
     if (!Object.values(next).some(Boolean)) return;
@@ -476,7 +489,7 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
 
   // ─── All-components dialog ───────────────────────────────────────────────
 
-  /** Open the all components dialog */
+  /** @internal Open the all components dialog */
   openAllComponentsDialog() {
     this.allComponentsQuery = "";
     this.allComponentsDialogOpen = true;
@@ -487,11 +500,12 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
 
   // ─── Fullscreen ──────────────────────────────────────────────────────────
 
-  /** Whether the widget is in fullscreen mode */
+  /** @internal Whether the widget is in fullscreen mode */
   get isFullscreen() {
     return this.ownerDocument.fullscreenElement === this;
   }
 
+  /** @internal Enters or leaves fullscreen */
   async _toggleFullscreen() {
     const document = this.ownerDocument;
     try {
@@ -504,7 +518,9 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
 
   // ─── Canvas reset ────────────────────────────────────────────────────────
 
+  /** @internal Asks for confirmation, then removes all nodes of the current layout; students only with `allowDeleteInStudent` */
   async _confirmReset() {
+    if (this.isStudentMode() && !this.allowDeleteInStudent) return;
     const confirmed = confirm(
       this.msg("This will remove all elements from the canvas. Continue?"),
     );
@@ -519,6 +535,7 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
 
   // ─── Private student drawer ───────────────────────────────────────────────
 
+  /** @internal Closes the component settings drawer of student mode */
   _closeStudentDrawer() {
     this._studentDrawerOpen = false;
     this.requestUpdate();
@@ -566,6 +583,7 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
 
   // ─── Code export ──────────────────────────────────────────────────────────
 
+  /** @internal The generated HTML, CSS and both combined, for the code panel and the exports */
   _generateExport() {
     return this.exporter.generateExport({
       layoutMode: this.layoutMode,
@@ -582,11 +600,13 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
     this.requestUpdate();
   };
 
+  /** @internal Opens or closes the code panel */
   _toggleCodePanel = () => {
     this._codePanelOpen = !this._codePanelOpen;
     this.requestUpdate();
   };
 
+  /** @internal Closes the code panel */
   _closeCodePanel = () => {
     const wasOpen = this._codePanelOpen;
     this._codePanelOpen = false;

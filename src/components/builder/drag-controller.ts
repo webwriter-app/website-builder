@@ -521,6 +521,8 @@ export class DragController {
     placeholder.className = "drag-placeholder";
     placeholder.style.width = `${r.width}px`;
     placeholder.style.height = `${r.height}px`;
+    // An inline node keeps its line while it is dragged
+    if (getComputedStyle(el).display === "inline-block") placeholder.style.display = "inline-block";
     el.after(placeholder);
 
     const offsetX = e.clientX - r.left;
@@ -630,9 +632,30 @@ export class DragController {
     if (candidates.length === 0) return 0;
 
     if (this.host.layoutMode === "flow") {
+      // Inline nodes share a line as tall as its tallest box, the placeholder included
+      const inlineRects = candidates
+        .filter((el) => el.dataset.display === "inline")
+        .map((el) => el.getBoundingClientRect());
+      if (this._placeholderEl?.style.display === "inline-block")
+        inlineRects.push(this._placeholderEl.getBoundingClientRect());
+      const rtl = getComputedStyle(root).direction === "rtl";
       for (let i = 0; i < candidates.length; i++) {
         const r = candidates[i].getBoundingClientRect();
-        if (y < r.top + r.height / 2) return i;
+        if (candidates[i].dataset.display !== "inline") {
+          if (y < r.top + r.height / 2) return i;
+          continue;
+        }
+        // The pointer goes before an inline node above its line, or on its line before its middle
+        let top = r.top;
+        let bottom = r.bottom;
+        for (const o of inlineRects) {
+          if (o.top < r.bottom && o.bottom > r.top) {
+            top = Math.min(top, o.top);
+            bottom = Math.max(bottom, o.bottom);
+          }
+        }
+        const middle = r.left + r.width / 2;
+        if (y < top || (y <= bottom && (rtl ? x > middle : x < middle))) return i;
       }
       return candidates.length;
     }
