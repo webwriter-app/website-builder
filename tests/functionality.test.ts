@@ -94,6 +94,37 @@ describe("<webwriter-website-builder>", function () {
       press();
       assert.equal(w.orderedNodes.length, n - 1, "not deleted in author mode");
     });
+
+    it("the student sidebar resets the canvas only when students may delete", async function () {
+      const w = await mount(false, s => s.replace('{"layoutMode"', '{"showSidebarInStudent":true,"layoutMode"'));
+      const reset = () => [...w.shadowRoot!.querySelectorAll(".settings sl-button")].find(b => /Reset Canvas/.test(b.textContent ?? ""));
+      await until(() => w.shadowRoot!.querySelector(".settings"), "the student sidebar");
+      assert.isNotOk(reset(), "Reset Canvas although students may not delete");
+      const n = w.orderedNodes.length;
+      const original = window.confirm;
+      window.confirm = () => true;
+      try {
+        await w._confirmReset();
+        assert.equal(w.orderedNodes.length, n, "reset in student mode");
+        w.allowDeleteInStudent = true;
+        await until(() => reset(), "Reset Canvas once students may delete");
+        await w._confirmReset();
+        assert.equal(w.orderedNodes.length, 0, "not reset although students may delete");
+      } finally {
+        window.confirm = original;
+      }
+    });
+
+    it("grid layout shows the page grid settings, in the settings dialog and the student sidebar", async function () {
+      const w = await mount(true, s => s.replace('{"layoutMode":"flex"', '{"showSidebarInStudent":true,"layoutMode":"grid"'));
+      const columns = () => [...w.shadowRoot!.querySelectorAll(".settings code")].some(c => c.textContent === "grid-template-columns");
+      await until(() => w.shadowRoot!.querySelector("#builder-settings .settings"), "the settings dialog");
+      assert.equal(w.layoutMode, "grid");
+      assert.isTrue(columns(), "no grid settings for the author");
+      setMode(w, false);
+      await until(() => !w.shadowRoot!.querySelector("#builder-settings") && w.shadowRoot!.querySelector(".settings"), "the student sidebar");
+      assert.isTrue(columns(), "no grid settings in the student sidebar");
+    });
   });
 
   describe("keyboard", function () {
@@ -178,6 +209,85 @@ describe("<webwriter-website-builder>", function () {
       w.shadowRoot!.querySelector(".layout")!.dispatchEvent(keyEvent("keydown", "Escape"));
       assert.isFalse(w.toolbarOpen, "menu closed");
       assert.equal(w.selectedNodeId, target.dataset.nodeId, "selection stays");
+    });
+  });
+
+  describe("flow layout", function () {
+    const node = (w: Element, id: string) => w.shadowRoot!.querySelector<HTMLElement>(`[data-node-id="${id}"]`)!;
+    // Three inline links, in a flow container or at the top level, and a block after them
+    const showFlow = async (w: any, inContainer: boolean) => {
+      const links = ["A", "B", "C"].map((label, i) => ({ id: "l" + i, type: "link", data: { label, href: "#" }, order: i, display: "inline" }));
+      const after = { id: "p", type: "paragraph", data: { content: "Below" }, display: "block" };
+      const orderedNodes = inContainer
+        ? [{ id: "c", type: "container", data: {}, isContainer: true, containerLayout: "flow", children: links, order: 0, display: "block" }, { ...after, order: 1 }]
+        : [...links, { ...after, order: 3 }];
+      block(w).textContent = JSON.stringify({ layoutMode: "flow", freeformNodes: [], orderedNodes });
+      await until(() => node(w, "l2") && node(w, "p"), "the flow nodes");
+      await w.updateComplete;
+    };
+
+    for (const inContainer of [false, true]) {
+      it(`inline nodes share a line${inContainer ? " in a flow container" : ""}, as in the generated CSS`, async function () {
+        const w = await mount(false);
+        await showFlow(w, inContainer);
+        const [a, b, c, p] = ["l0", "l1", "l2", "p"].map(id => node(w, id).getBoundingClientRect());
+        assert.closeTo(b.top, a.top, 1, "B on the line of A");
+        assert.closeTo(c.top, a.top, 1, "C on the line of A");
+        assert.isAtLeast(b.left, a.right - 1, "B after A");
+        assert.isAtLeast(c.left, b.right - 1, "C after B");
+        assert.isAtLeast(p.top, a.bottom - 1, "the block starts below the line");
+      });
+    }
+
+    // Presses a node in its middle and moves the pointer to x, y over a few frames; returns the release
+    const dragTo = async (w: Element, id: string, x: number, y: number) => {
+      const r = node(w, id).getBoundingClientRect();
+      const startX = r.left + r.width / 2, startY = r.top + r.height / 2;
+      const pointer = (type: string, px: number, py: number) => new PointerEvent(type, { pointerType: "mouse", pointerId: 5, isPrimary: true, button: 0, buttons: 1, bubbles: true, composed: true, clientX: px, clientY: py });
+      node(w, id).dispatchEvent(pointer("pointerdown", startX, startY));
+      for (let i = 1; i <= 6; i++) { window.dispatchEvent(pointer("pointermove", startX + (x - startX) * i / 6, startY + (y - startY) * i / 6)); await frame(); await frame(); }
+      return () => window.dispatchEvent(pointer("pointerup", x, y));
+    };
+    const order = (w: Element) => data(w).orderedNodes.slice().sort((m: any, n: any) => m.order - n.order).map((n: any) => n.id);
+
+    it("dragging an inline node along its line moves it within the line", async function () {
+      const w = await mount(true);
+      await showFlow(w, false);
+      const from = node(w, "l2").getBoundingClientRect(), to = node(w, "l0").getBoundingClientRect();
+      const release = await dragTo(w, "l2", to.left + 2, from.top + from.height / 2);
+      const placeholder = w.shadowRoot!.querySelector<HTMLElement>(".drag-placeholder");
+      assert.isOk(placeholder, "a placeholder while dragging");
+      assert.closeTo(placeholder!.getBoundingClientRect().top, to.top, 1, "the placeholder stays on the line");
+      release();
+      await until(() => order(w)[0] === "l2", "C to move first");
+      assert.deepEqual(order(w), ["l2", "l0", "l1", "p"]);
+    });
+
+    it("on a line of mixed heights, dragging counts the whole height of the line", async function () {
+      const w = await mount(true);
+      const inline = (id: string, type: string, data: object, order: number) => ({ id, type, data, order, display: "inline" });
+      block(w).textContent = JSON.stringify({ layoutMode: "flow", freeformNodes: [], orderedNodes: [
+        inline("b", "button", { label: "Go" }, 0), inline("l0", "link", { label: "A", href: "#" }, 1), inline("l1", "link", { label: "B", href: "#" }, 2),
+        inline("t", "h1", { content: "Tall" }, 3), { id: "p", type: "paragraph", data: { content: "Below" }, order: 4, display: "block" }] });
+      await until(() => node(w, "t") && node(w, "p"), "the flow nodes");
+      await w.updateComplete;
+      const t = node(w, "t").getBoundingClientRect(), l1 = node(w, "l1").getBoundingClientRect();
+      assert.isBelow(t.top, l1.top - 5, "the heading is taller than the links");
+      // At the end of the line, above the links
+      (await dragTo(w, "l1", t.right - 3, t.top + 3))();
+      await until(() => order(w)[3] === "l1", "B to move to the end of the line");
+      assert.deepEqual(order(w), ["b", "l0", "t", "l1", "p"]);
+    });
+
+    it("dragging along a line follows a right-to-left document", async function () {
+      stage.dir = "rtl";
+      const w = await mount(true);
+      await showFlow(w, false);
+      const a = node(w, "l0").getBoundingClientRect(), c = node(w, "l2").getBoundingClientRect();
+      assert.isBelow(c.left, a.left, "the line runs from right to left");
+      (await dragTo(w, "l2", a.right - 2, a.top + a.height / 2))();
+      await until(() => order(w)[0] === "l2", "C to move first");
+      assert.deepEqual(order(w), ["l2", "l0", "l1", "p"]);
     });
   });
 
@@ -308,7 +418,10 @@ describe("<webwriter-website-builder>", function () {
 
     it("publishes the generated markup as a signal", async function () {
       const w = await mount(true) as any;
+      assert.deepEqual(Object.keys(w.constructor.signals), Object.keys(w.signals), "every published signal is declared");
+      assert.equal(w.constructor.signals.html.shape, "string");
       await until(() => w.signals.html.get().includes("page--flex"), "the html signal");
+      assert.isString(w.signals.html.get());
       assert.strictEqual(w.signals.html, w.signals.html, "stable instance");
       w.setActiveNodes([]);
       await until(() => !w.signals.html.get().includes('class="el"'), "the signal to follow a change");

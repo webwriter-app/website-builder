@@ -182,8 +182,10 @@ export const layoutStyles = css`
     overflow: auto;
   }
 
-  .flow-item[data-display="inline"] {
-    display: inline;
+  /* Inline nodes of a flow page share a line, also inside a flow container, as in the generated CSS (".page--flow .el--inline") */
+  .flow-item[data-display="inline"],
+  .flow-root .nested-item[data-display="inline"] {
+    display: inline-block;
     margin: 0;
   }
 

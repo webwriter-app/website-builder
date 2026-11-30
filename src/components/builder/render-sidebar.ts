@@ -253,7 +253,7 @@ export function renderLayoutSettings(host: WebwriterWebsiteBuilder) {
     );
   }
 
-  if (host.layoutMode === iconLayoutGrid) {
+  if (host.layoutMode === "grid") {
     const grid = host.gridSettings;
     return keyed(
       "layout-grid",

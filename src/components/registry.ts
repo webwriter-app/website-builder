@@ -16,6 +16,7 @@ import { LinkComponent } from "./buttons/link";
 import { DividerComponent } from "./dividers/divider";
 import { IconComponent } from "./media/icon";
 
+/** The components that can be placed on the canvas, keyed by the `type` a node stores. Nodes of other types are not drawn. */
 export const ComponentRegistry: Record<string, BuilderComponent> = {
   paragraph: ParagraphComponent,
   h1: Heading1,

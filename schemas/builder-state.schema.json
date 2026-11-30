@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdn.jsdelivr.net/npm/@webwriter/website-builder@2/schemas/builder-state.schema.json",
+  "title": "Website builder state",
+  "description": "Everything a <webwriter-website-builder> shows: the page layout, the placed nodes and what students may do. Every key is optional and a missing key takes its default. Unknown keys of nodes are kept; unknown top-level keys are dropped when the widget saves.",
+  "type": "object",
+  "properties": {
+    "layoutMode": {
+      "description": "How the page arranges its top-level nodes: \"freeform\" places each node at its pos (absolute positioning), \"flow\" is normal document flow, \"flex\" and \"grid\" use flexSettings or gridSettings. Freeform shows freeformNodes, the others show orderedNodes.",
+      "enum": ["freeform", "flow", "flex", "grid"],
+      "default": "freeform"
+    },
+    "freeformNodes": {
+      "description": "The nodes of freeform layout, each with pos. Switching to freeform converts orderedNodes when this list is empty.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" },
+      "default": []
+    },
+    "orderedNodes": {
+      "description": "The nodes of flow, flex and grid layout, sorted by order. Switching from freeform converts freeformNodes when this list is empty.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" },
+      "default": []
+    },
+    "nodes": {
+      "description": "Legacy name of orderedNodes, read only when orderedNodes is missing.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" },
+      "deprecated": true
+    },
+    "flexSettings": {
+      "description": "The page's flex layout, used when layoutMode is \"flex\". Missing keys take their defaults.",
+      "$ref": "#/$defs/flexSettings"
+    },
+    "gridSettings": {
+      "description": "The page's grid layout, used when layoutMode is \"grid\". Missing keys take their defaults.",
+      "$ref": "#/$defs/gridSettings"
+    },
+    "canvasBackground": {
+      "description": "CSS color of the canvas, such as \"#121212\". The color picker shows only #rrggbb values. Not in the HTML export.",
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "showGrid": {
+      "description": "Shows the grid overlay all the time, not only while G is held.",
+      "type": "boolean",
+      "default": false
+    },
+    "gridSize": {
+      "description": "Spacing of the grid overlay and of Shift-snapping in freeform layout, in pixels.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 20
+    },
+    "visibleLayoutModes": {
+      "description": "The layouts the layout menu offers, to the author too. A missing or false key hides that layout; keep the key of layoutMode true.",
+      "type": "object",
+      "properties": {
+        "freeform": { "type": "boolean", "description": "Offer freeform layout." },
+        "flow": { "type": "boolean", "description": "Offer flow layout." },
+        "flex": { "type": "boolean", "description": "Offer flex layout." },
+        "grid": { "type": "boolean", "description": "Offer grid layout." }
+      },
+      "default": { "freeform": true, "flow": true, "flex": true, "grid": true }
+    },
+    "visibleCodeTabs": {
+      "description": "The tabs of the code panel. A missing or false key hides that tab. Keep html true: the panel opens on the HTML even when its tab is hidden. The HTML carries each node's own styles (colors, fonts, sizes) as style attributes; the CSS holds the page and container layout.",
+      "type": "object",
+      "properties": {
+        "combined": { "type": "boolean", "description": "The HTML followed by the CSS." },
+        "html": { "type": "boolean", "description": "The generated HTML." },
+        "css": { "type": "boolean", "description": "The generated CSS." }
+      },
+      "default": { "combined": true, "html": true, "css": true }
+    },
+    "showToolbarInStudent": {
+      "description": "Students may add components and switch layouts (one switch for both).",
+      "type": "boolean",
+      "default": true
+    },
+    "showComponentSettingsInStudent": {
+      "description": "Students may edit the selected component in a drawer; for a container that includes its layout and an Ungroup button, which replaces the container with its children whatever allowDeleteInStudent says.",
+      "type": "boolean",
+      "default": true
+    },
+    "showSidebarInStudent": {
+      "description": "Students get a panel with the canvas background, the flexSettings or gridSettings of the page and the component settings; with allowDeleteInStudent it also has Reset Canvas, which removes every node.",
+      "type": "boolean",
+      "default": false
+    },
+    "allowDeleteInStudent": {
+      "description": "Students may delete nodes: with the Delete key, the touch bar and Reset Canvas in the sidebar.",
+      "type": "boolean",
+      "default": false
+    },
+    "showAddButton": {
+      "description": "Author only (showToolbarInStudent decides for students): false hides the add button while authoring and no setting shows it again, so leave it out.",
+      "type": "boolean",
+      "default": true
+    },
+    "showLayoutDropdown": {
+      "description": "Author only (showToolbarInStudent decides for students): false hides the layout menu while authoring and no setting shows it again, so leave it out.",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "$defs": {
+    "node": {
+      "description": "A placed component, or a container of nodes.",
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": {
+          "description": "Unique in the whole state, containers included.",
+          "type": "string"
+        },
+        "type": {
+          "description": "The component, or \"container\". Nodes of other types are not drawn.",
+          "enum": ["h1", "h2", "h3", "h4", "h5", "h6", "paragraph", "label", "textarea", "image", "video", "audio", "icon", "button", "link", "divider", "container"]
+        },
+        "data": { "$ref": "#/$defs/data" },
+        "order": {
+          "description": "Position among its siblings in flow, flex and grid layout and inside containers, from 0 up.",
+          "type": "number",
+          "default": 0
+        },
+        "pos": {
+          "description": "Freeform layout: the node's top left corner on the canvas. Give it on every node of freeformNodes.",
+          "type": "object",
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "number", "description": "Pixels from the left edge." },
+            "y": { "type": "number", "description": "Pixels from the top edge." }
+          }
+        },
+        "zIndex": {
+          "description": "Freeform layout: stacking order; higher is on top.",
+          "type": "integer",
+          "default": 0
+        },
+        "display": {
+          "description": "Flow layout: \"inline\" nodes share a line with neighbouring inline nodes, at the top level and in flow containers; \"block\" nodes take a line of their own. No effect elsewhere.",
+          "enum": ["block", "inline"],
+          "default": "block"
+        },
+        "grid": { "$ref": "#/$defs/gridPlacement" },
+        "flexItem": { "$ref": "#/$defs/flexItem" },
+        "isContainer": {
+          "description": "Marks a container; a node of type \"container\" is drawn only with true.",
+          "type": "boolean"
+        },
+        "containerLayout": {
+          "description": "Container: how it arranges its children. \"flow\" adds no styles.",
+          "enum": ["flow", "flex", "grid"],
+          "default": "flex"
+        },
+        "containerFlexSettings": {
+          "description": "Container with containerLayout \"flex\". Give every key: the canvas fills missing ones with the defaults, the HTML export leaves them out.",
+          "$ref": "#/$defs/flexSettings"
+        },
+        "containerGridSettings": {
+          "description": "Container with containerLayout \"grid\". Give every key: the canvas fills missing ones with the defaults, the HTML export leaves them out.",
+          "$ref": "#/$defs/gridSettings"
+        },
+        "children": {
+          "description": "Container: its nodes, which may be containers too.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/node" },
+          "default": []
+        }
+      },
+      "if": { "properties": { "type": { "const": "container" } }, "required": ["type"] },
+      "then": { "required": ["isContainer"], "properties": { "isContainer": { "const": true } } }
+    },
+    "data": {
+      "description": "The component's content and style; {} or left out for a container. Each key applies to the types named; others are kept but ignored. CSS values are strings such as \"#1e293b\", \"700\", \"1.5rem\" or \"300px\".",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string", "description": "h1–h6, paragraph, label: the text, plain." },
+        "color": { "type": "string", "description": "h1–h6, paragraph, label, textarea: text color (default \"#000000\"); icon: icon color (default \"#0f172a\")." },
+        "font-weight": { "type": ["string", "number"], "description": "h1–h6, paragraph, label, textarea: CSS font-weight.", "default": "normal" },
+        "font-size": { "type": "string", "description": "h1–h6 (default \"2em\" for every level), paragraph, label, textarea (default \"1em\"): CSS font-size." },
+        "font": { "type": "string", "description": "h1–h6, paragraph, label, textarea: CSS font-family list.", "default": "system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" },
+        "width": { "type": "string", "description": "CSS width of a paragraph or image (default \"auto\": a paragraph wraps in the space it gets, an image keeps its own size), a video (inside a 320 × 180 frame on the canvas), a textarea (default \"320px\") or a divider (default \"300px\"). Leave it out on text in columns and cards: fixed widths run past a narrow canvas." },
+        "height": { "type": "string", "description": "CSS height of a paragraph or image (default \"auto\": as tall as the content), a video or a textarea (default \"40px\"); text that does not fit runs out of a fixed height. divider: line thickness (default \"1px\")." },
+        "placeholder": { "type": "string", "description": "textarea: hint text in the empty box.", "default": "Enter text…" },
+        "src": { "type": "string", "description": "image, video, audio: URL of the file (an .mp4 or .mp3 for media, not a video page), or the data URL of an uploaded file. The HTML export leaves out blob: URLs and data URLs over 8 KB." },
+        "alt": { "type": "string", "description": "image: alternative text." },
+        "object-fit": { "type": "string", "description": "image, video: CSS object-fit.", "examples": ["contain", "cover"], "default": "contain" },
+        "opacity": { "type": ["number", "string"], "description": "image, video: from 0 (invisible) to 1.", "default": 1 },
+        "border-radius": { "type": "string", "description": "image, video: CSS border-radius.", "default": "0" },
+        "name": { "type": "string", "description": "icon: a Bootstrap Icons 1.11.3 name, such as \"globe\", \"book\" or \"lightbulb\"; an unknown name shows nothing. The set has no icon for many subjects: use a general icon you know exists rather than guessing a name.", "default": "gear" },
+        "size": { "type": "string", "description": "icon: CSS size.", "default": "32px" },
+        "label": { "type": "string", "description": "button, link: the text (defaults \"Button\", \"Link\"). A button with \"\" shows only its icon." },
+        "icon": { "type": "string", "description": "button, link: a Bootstrap Icons name before the text, or \"\" for none.", "default": "" },
+        "iconColor": { "type": "string", "description": "button: CSS color of the icon.", "default": "#0f172a" },
+        "labelColor": { "type": "string", "description": "button: CSS color of the text.", "default": "#0f172a" },
+        "borderless": { "type": "boolean", "description": "button: no border, padding or background.", "default": false },
+        "href": { "type": "string", "description": "link: the target URL; links open in a new tab.", "default": "#" }
+      }
+    },
+    "flexSettings": {
+      "description": "A flex layout.",
+      "type": "object",
+      "properties": {
+        "direction": { "enum": ["row", "column"], "description": "CSS flex-direction.", "default": "row" },
+        "justify": { "type": "string", "description": "CSS justify-content; the menu offers flex-start, center, flex-end, space-between, space-around and space-evenly.", "default": "flex-start" },
+        "align": { "type": "string", "description": "CSS align-items; the menu offers stretch, flex-start, center, flex-end and baseline.", "default": "stretch" },
+        "wrap": { "enum": ["nowrap", "wrap"], "description": "CSS flex-wrap.", "default": "nowrap" },
+        "gap": { "type": "string", "description": "CSS gap.", "default": "12px" }
+      }
+    },
+    "gridSettings": {
+      "description": "A grid layout.",
+      "type": "object",
+      "properties": {
+        "columns": { "type": "string", "description": "CSS grid-template-columns.", "examples": ["1fr 280px"], "default": "repeat(3, 1fr)" },
+        "rows": { "type": "string", "description": "CSS grid-auto-rows, the height of every row. The canvas has a fixed height, and in grid layout \"auto\" rows stretch to fill it; \"min-content\" keeps each row as tall as its content.", "examples": ["160px", "min-content"], "default": "auto" },
+        "gap": { "type": "string", "description": "CSS gap.", "default": "12px" },
+        "autoFlow": { "enum": ["row", "column", "row dense", "column dense"], "description": "CSS grid-auto-flow.", "default": "row" },
+        "justifyItems": { "enum": ["start", "center", "end", "stretch"], "description": "CSS justify-items.", "default": "stretch" },
+        "alignItems": { "enum": ["start", "center", "end", "stretch"], "description": "CSS align-items.", "default": "start" }
+      }
+    },
+    "gridPlacement": {
+      "description": "Placement in grid layout or in a grid container. Nodes without a start fill the free cells in order. Dragging changes only order, so a node with colStart and rowStart stays in its cell: leave both out of nodes students should rearrange by dragging (a full-width heading needs only colSpan).",
+      "type": "object",
+      "properties": {
+        "colStart": { "type": "integer", "minimum": 1, "description": "First column line, from 1." },
+        "colSpan": { "type": "integer", "minimum": 1, "description": "Number of columns.", "default": 1 },
+        "rowStart": { "type": "integer", "minimum": 1, "description": "First row line, from 1." },
+        "rowSpan": { "type": "integer", "minimum": 1, "description": "Number of rows.", "default": 1 },
+        "area": { "type": "string", "description": "CSS grid-area, such as \"1 / 1 / 2 / 3\"; wins over the numbers. The grid defines no named areas." },
+        "justifySelf": { "enum": ["start", "center", "end", "stretch"], "description": "CSS justify-self." },
+        "alignSelf": { "enum": ["start", "center", "end", "stretch"], "description": "CSS align-self." }
+      }
+    },
+    "flexItem": {
+      "description": "Overrides for a child of a flex container (not for top-level nodes of flex layout).",
+      "type": "object",
+      "properties": {
+        "flexGrow": { "type": "number", "minimum": 0, "description": "CSS flex-grow." },
+        "flexShrink": { "type": "number", "minimum": 0, "description": "CSS flex-shrink." },
+        "flexBasis": { "type": "string", "description": "CSS flex-basis, such as \"200px\"." },
+        "alignSelf": { "enum": ["auto", "flex-start", "center", "flex-end", "stretch", "baseline"], "description": "CSS align-self." }
+      }
+    }
+  }
+}
