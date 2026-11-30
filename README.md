@@ -1,6 +1,6 @@
 <!-- webwriter:metadata:start -->
-# Website Builder (`@webwriter/website-builder@2.1.2`)
-[License: MIT](LICENSE) · Version 2.1.2 · `npm install @webwriter/website-builder`
+# Website Builder (`@webwriter/website-builder@2.2.0`)
+[License: MIT](LICENSE) · Version 2.2.0 · `npm install @webwriter/website-builder`
 
 Build and explore static websites with different layouts.
 <!-- webwriter:metadata:end -->
