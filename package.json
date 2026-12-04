@@ -1,6 +1,6 @@
 {
   "name": "@webwriter/website-builder",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Build and explore static websites with different layouts.",
   "keywords": [
     "webwriter-widget",
