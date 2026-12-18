@@ -668,6 +668,30 @@
   <source>The file is not a website builder file.</source>
   <target>웹사이트 제작 도구의 파일이 아닙니다.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>위치</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>이전 곡</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>재생</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>다음 곡</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>음량</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>이 파일을 읽을 수 없습니다. 다시 시도하거나 다른 파일을 선택해 주세요.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

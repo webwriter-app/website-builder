@@ -1,4 +1,6 @@
-import { html } from "lit";
+import { iconSource } from "../icon-source";
+import { html, nothing } from "lit";
+import { iconButtonLabel } from "../../model/types";
 import type { BuilderComponent } from "../builder-component";
 import "../shoelace-imports";
 
@@ -20,12 +22,12 @@ export const ButtonComponent: BuilderComponent = {
     borderless: false,
   },
 
-  render(data) {
+  render(data, msg) {
     const labelRaw = data?.label ?? DEFAULT_LABEL;
     const label = String(labelRaw);
     const hasLabel = label.trim().length > 0;
 
-    const icon = data?.icon ?? DEFAULT_ICON;
+    const icon = String(data?.icon ?? DEFAULT_ICON);
     const hasIcon = !!icon;
 
     const iconColor = data?.iconColor ?? DEFAULT_ICON_COLOR;
@@ -36,6 +38,8 @@ export const ButtonComponent: BuilderComponent = {
       <style>
         .btn-wrap {
           display: inline-flex;
+          min-width: 24px;
+          min-height: 24px;
           align-items: center;
           justify-content: center;
           padding: 0.5rem 1rem;
@@ -44,6 +48,13 @@ export const ButtonComponent: BuilderComponent = {
           background: white;
           cursor: pointer;
           user-select: none;
+        }
+
+        @media (pointer: coarse) {
+          .btn-wrap {
+            min-width: 44px;
+            min-height: 44px;
+          }
         }
 
         .btn-wrap.has-both {
@@ -80,9 +91,10 @@ export const ButtonComponent: BuilderComponent = {
         ${hasIcon && hasLabel ? "has-both" : ""}
         ${borderless ? "borderless" : ""}"
         type="button"
+        aria-label=${hasLabel ? nothing : iconButtonLabel(icon, msg)}
         style="--btn-icon-color:${iconColor}; --btn-label-color:${labelColor};"
       >
-        ${hasIcon ? html`<sl-icon name=${icon}></sl-icon>` : null}
+        ${hasIcon ? html`<sl-icon .src=${iconSource(icon)}></sl-icon>` : null}
         ${hasLabel ? html`<span>${label}</span>` : null}
       </button>
     `;

@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `无法读取此文件。请重试或选择其他文件。`,
       'hee3c66c7df58c59e': html`按住 <kbd>T</kbd> 暂时隐藏悬浮工具栏。`,
 's0312976fe9da5951': `按钮`,
 's03c44f5a1b0581d4': `已选中`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `段落`,
 's5a053ed77fa9c1bc': `调整自身`,
 's5ada999b33ccc808': `插入`,
+'s5b528a7f6c0c40af': `音量`,
 's5bf5477d6a2ad856': `背景色`,
 's5d838598f78157f2': `木炭`,
 's5d929ff1619ac0c9': `搜索`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `按钮标签`,
 's98b1cb8fb62909ec': `组`,
 's9abadcc828884d7b': `文本区域`,
+'s9c2cfded8ecff47f': `上一曲`,
 's9d1a9174ca15faad': `选择字体`,
 's9d8b8aa2b404c2c8': `设置`,
 's9f35b422aa707a80': `等宽并排列`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `重置字体`,
 'sc7cae0914551bb10': `重置链接`,
 'scace072bef961918': `行`,
+'scd105819b5a10243': `播放`,
 'sd23ee5e66df8400a': `方向`,
 'sd2b47d8cc09e0dfe': `图标名称（可选）`,
 'sd5b036cc13fb77b4': `重置按钮`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `继承父类`,
 'sdab38385e185e9bf': `图层`,
 'sdaf07664dbfc95c5': `选择图标…`,
+'sdc4932d8aabb325f': `下一曲`,
 'sdc673e73b5c13aea': `删除`,
 'se09e3dc382fe557f': `图片网址`,
 'se2c449472f2d611e': `容器布局`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Gap`,
 'seb9a18743f5c0535': `空容器 — 通过侧边栏添加项目`,
 'see1a91137da362cf': `交互`,
+'see2fcaedf9743ec6': `位置`,
 'sef24caccbd4645ef': `热缩管`,
 'sef5caf7c3cf24b03': `占位图`,
 'sf21fb4f4b9e8911f': `宽度`,

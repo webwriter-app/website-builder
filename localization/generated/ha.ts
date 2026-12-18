@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ba a iya karanta fayil ɗin ba. Sake gwadawa ko zaɓi wani fayil.`,
       'hee3c66c7df58c59e': html`Riƙe <kbd>T</kbd> don ɓoye sandar kayan aiki mai iyo na ɗan lokaci.`,
 's0312976fe9da5951': `Maɓalli`,
 's03c44f5a1b0581d4': `da aka zaɓa`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Sakin layi`,
 's5a053ed77fa9c1bc': `Daidaita wannan abu`,
 's5ada999b33ccc808': `Saka`,
+'s5b528a7f6c0c40af': `Ƙarfin sauti`,
 's5bf5477d6a2ad856': `Launin bango`,
 's5d838598f78157f2': `Ruwan toka na gawayi`,
 's5d929ff1619ac0c9': `Nema`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Lakabin maɓalli`,
 's98b1cb8fb62909ec': `Haɗa rukuni`,
 's9abadcc828884d7b': `Filin rubutu`,
+'s9c2cfded8ecff47f': `Waƙar baya`,
 's9d1a9174ca15faad': `Zaɓi nau’in haruffa`,
 's9d8b8aa2b404c2c8': `Saituna`,
 's9f35b422aa707a80': `Ginshikai biyu masu faɗi iri ɗaya a gefe da gefe`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Sake saita nau’in haruffa`,
 'sc7cae0914551bb10': `Sake saita mahada`,
 'scace072bef961918': `Layuka`,
+'scd105819b5a10243': `Kunna`,
 'sd23ee5e66df8400a': `Alƙibla`,
 'sd2b47d8cc09e0dfe': `Sunan alama (na zaɓi)`,
 'sd5b036cc13fb77b4': `Sake saita maɓalli`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `Bi akwatin da ke waje`,
 'sdab38385e185e9bf': `Matakai`,
 'sdaf07664dbfc95c5': `Zaɓi alama…`,
+'sdc4932d8aabb325f': `Waƙa ta gaba`,
 'sdc673e73b5c13aea': `Goge`,
 'se09e3dc382fe557f': `URL na hoto`,
 'se2c449472f2d611e': `Tsarin akwatin`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Tazara`,
 'seb9a18743f5c0535': `Akwatin babu komai — ƙara abubuwa ta sashen gefe`,
 'see1a91137da362cf': `Mu’amala`,
+'see2fcaedf9743ec6': `Wuri`,
 'sef24caccbd4645ef': `Ma’aunin ƙuntatawa`,
 'sef5caf7c3cf24b03': `Hoton riƙe wuri`,
 'sf21fb4f4b9e8911f': `Faɗi`,

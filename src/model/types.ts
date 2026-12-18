@@ -1,4 +1,4 @@
-import type { MsgFn } from "@lit/localize";
+import { msg as defaultMsg, type MsgFn } from "@lit/localize";
 
 /**
  * How the canvas (or a container) arranges its nodes: "freeform" places each node at its
@@ -116,6 +116,19 @@ export type ContainerTemplate = {
   containerFlexSettings?: FlexSettings;
   containerGridSettings?: GridSettings;
 };
+
+/** An icon-only control needs a name in the canvas and text in the simplified HTML export. */
+export function iconButtonLabel(icon: string, msg: MsgFn = defaultMsg): string {
+  switch (icon) {
+    case "geo-alt": return msg("Location");
+    case "gear": return msg("Settings");
+    case "skip-start-fill": return msg("Previous track");
+    case "play-circle-fill": return msg("Play");
+    case "skip-end-fill": return msg("Next track");
+    case "volume-up-fill": return msg("Volume");
+    default: return icon.replace(/-fill$/, "").replaceAll("-", " ").trim() || msg("Button");
+  }
+}
 
 export const getContainerTemplates = (msg: MsgFn): ContainerTemplate[] => [
   {

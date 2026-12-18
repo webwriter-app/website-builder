@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ce fichier n'a pas pu être lu. Veuillez réessayer ou choisir un autre fichier.`,
       'hee3c66c7df58c59e': html`Maintenez <kbd>T</kbd> enfoncée pour masquer temporairement la barre d’outils superposée.`,
 's0312976fe9da5951': `Bouton`,
 's03c44f5a1b0581d4': `sélectionné`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Paragraphe`,
 's5a053ed77fa9c1bc': `S'aligner`,
 's5ada999b33ccc808': `Insérer`,
+'s5b528a7f6c0c40af': `Volume`,
 's5bf5477d6a2ad856': `Couleur d'arrière-plan`,
 's5d838598f78157f2': `Charbon de bois`,
 's5d929ff1619ac0c9': `Rechercher`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Étiquette du bouton`,
 's98b1cb8fb62909ec': `Groupe`,
 's9abadcc828884d7b': `Zone de texte`,
+'s9c2cfded8ecff47f': `Piste précédente`,
 's9d1a9174ca15faad': `Choisissez une police`,
 's9d8b8aa2b404c2c8': `Paramètres`,
 's9f35b422aa707a80': `Colonnes côte à côte de largeur égale`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Réinitialiser la police`,
 'sc7cae0914551bb10': `Lien de réinitialisation`,
 'scace072bef961918': `Lignes`,
+'scd105819b5a10243': `Lecture`,
 'sd23ee5e66df8400a': `Direction`,
 'sd2b47d8cc09e0dfe': `Nom de l'icône (facultatif)`,
 'sd5b036cc13fb77b4': `Bouton de réinitialisation`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `hériter du parent`,
 'sdab38385e185e9bf': `Calques`,
 'sdaf07664dbfc95c5': `Choisissez une icône…`,
+'sdc4932d8aabb325f': `Piste suivante`,
 'sdc673e73b5c13aea': `Supprimer`,
 'se09e3dc382fe557f': `URL de l'image`,
 'se2c449472f2d611e': `Disposition des conteneurs`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Écart`,
 'seb9a18743f5c0535': `Panier vide — ajoutez des articles via la barre latérale`,
 'see1a91137da362cf': `Interagir`,
+'see2fcaedf9743ec6': `Emplacement`,
 'sef24caccbd4645ef': `Film thermorétractable`,
 'sef5caf7c3cf24b03': `Image de remplacement`,
 'sf21fb4f4b9e8911f': `Largeur`,

@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `無法讀取此檔案。請重新嘗試或選擇其他檔案。`,
       'hee3c66c7df58c59e': html`按住 <kbd>T</kbd> 暫時隱藏浮動工具列。`,
 's0312976fe9da5951': `按鈕`,
 's03c44f5a1b0581d4': `已選取`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `段落`,
 's5a053ed77fa9c1bc': `調整自身`,
 's5ada999b33ccc808': `插入`,
+'s5b528a7f6c0c40af': `音量`,
 's5bf5477d6a2ad856': `背景顏色`,
 's5d838598f78157f2': `木炭`,
 's5d929ff1619ac0c9': `搜尋`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `按鈕標籤`,
 's98b1cb8fb62909ec': `群組`,
 's9abadcc828884d7b': `文字輸入區`,
+'s9c2cfded8ecff47f': `上一首`,
 's9d1a9174ca15faad': `選擇字型`,
 's9d8b8aa2b404c2c8': `設定`,
 's9f35b422aa707a80': `等寬並列欄位`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `重設字型`,
 'sc7cae0914551bb10': `重設連結`,
 'scace072bef961918': `行`,
+'scd105819b5a10243': `播放`,
 'sd23ee5e66df8400a': `方向`,
 'sd2b47d8cc09e0dfe': `圖示名稱（可選）`,
 'sd5b036cc13fb77b4': `重設按鈕`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `繼承父類`,
 'sdab38385e185e9bf': `圖層`,
 'sdaf07664dbfc95c5': `選擇圖示…`,
+'sdc4932d8aabb325f': `下一首`,
 'sdc673e73b5c13aea': `刪除`,
 'se09e3dc382fe557f': `圖片網址`,
 'se2c449472f2d611e': `容器佈局`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Gap`,
 'seb9a18743f5c0535': `空容器 — 透過側邊欄新增項目`,
 'see1a91137da362cf': `互動`,
+'see2fcaedf9743ec6': `位置`,
 'sef24caccbd4645ef': `熱縮管`,
 'sef5caf7c3cf24b03': `佔位圖`,
 'sf21fb4f4b9e8911f': `寬度`,

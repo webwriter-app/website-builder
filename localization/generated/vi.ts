@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Không thể đọc tệp này. Hãy thử lại hoặc chọn tệp khác.`,
       'hee3c66c7df58c59e': html`Giữ phím <kbd>T</kbd> để tạm ẩn thanh công cụ nổi.`,
 's0312976fe9da5951': `Nút`,
 's03c44f5a1b0581d4': `đã chọn`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Đoạn văn`,
 's5a053ed77fa9c1bc': `Căn chỉnh riêng`,
 's5ada999b33ccc808': `Chèn`,
+'s5b528a7f6c0c40af': `Âm lượng`,
 's5bf5477d6a2ad856': `Màu nền`,
 's5d838598f78157f2': `Xám than`,
 's5d929ff1619ac0c9': `Tìm kiếm`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Nhãn nút`,
 's98b1cb8fb62909ec': `Nhóm`,
 's9abadcc828884d7b': `Vùng nhập văn bản`,
+'s9c2cfded8ecff47f': `Bản nhạc trước`,
 's9d1a9174ca15faad': `Chọn phông chữ`,
 's9d8b8aa2b404c2c8': `Cài đặt`,
 's9f35b422aa707a80': `Hai cột rộng bằng nhau đặt cạnh nhau`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Đặt lại phông chữ`,
 'sc7cae0914551bb10': `Đặt lại liên kết`,
 'scace072bef961918': `Hàng`,
+'scd105819b5a10243': `Phát`,
 'sd23ee5e66df8400a': `Hướng`,
 'sd2b47d8cc09e0dfe': `Tên biểu tượng (không bắt buộc)`,
 'sd5b036cc13fb77b4': `Đặt lại nút`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `Theo vùng chứa cha`,
 'sdab38385e185e9bf': `Lớp`,
 'sdaf07664dbfc95c5': `Chọn biểu tượng…`,
+'sdc4932d8aabb325f': `Bản nhạc tiếp theo`,
 'sdc673e73b5c13aea': `Xóa`,
 'se09e3dc382fe557f': `URL hình ảnh`,
 'se2c449472f2d611e': `Bố cục vùng chứa`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Khoảng cách`,
 'seb9a18743f5c0535': `Vùng chứa trống — thêm mục qua thanh bên`,
 'see1a91137da362cf': `Tương tác`,
+'see2fcaedf9743ec6': `Vị trí`,
 'sef24caccbd4645ef': `Hệ số co`,
 'sef5caf7c3cf24b03': `Ảnh giữ chỗ`,
 'sf21fb4f4b9e8911f': `Chiều rộng`,

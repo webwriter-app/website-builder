@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>این پرونده متعلق به ابزار ساخت وب‌سایت نیست.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>مکان</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>قطعهٔ قبلی</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>پخش</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>قطعهٔ بعدی</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>بلندی صدا</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>فایل خوانده نشد. دوباره امتحان کنید یا فایل دیگری انتخاب کنید.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

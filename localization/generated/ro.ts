@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Acest fișier nu a putut fi citit. Vă rugăm să încercați din nou sau să alegeți un alt fișier.`,
       'hee3c66c7df58c59e': html`Ține apăsată tasta <kbd>T</kbd> pentru a ascunde temporar bara de instrumente flotantă.`,
 's0312976fe9da5951': `Buton`,
 's03c44f5a1b0581d4': `selectat`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Paragraf`,
 's5a053ed77fa9c1bc': `Aliniază-te`,
 's5ada999b33ccc808': `Inserați`,
+'s5b528a7f6c0c40af': `Volum`,
 's5bf5477d6a2ad856': `Culoarea de fundal`,
 's5d838598f78157f2': `Cărbune`,
 's5d929ff1619ac0c9': `Căutare`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Etichetă buton`,
 's98b1cb8fb62909ec': `Grup`,
 's9abadcc828884d7b': `Câmp text`,
+'s9c2cfded8ecff47f': `Piesa anterioară`,
 's9d1a9174ca15faad': `Alegeți fontul`,
 's9d8b8aa2b404c2c8': `Setări`,
 's9f35b422aa707a80': `Coloane alăturate cu lățime egală`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Resetare font`,
 'sc7cae0914551bb10': `Link de resetare`,
 'scace072bef961918': `Rânduri`,
+'scd105819b5a10243': `Redă`,
 'sd23ee5e66df8400a': `Direcție`,
 'sd2b47d8cc09e0dfe': `Numele pictogramei (opțional)`,
 'sd5b036cc13fb77b4': `Butonul de resetare`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `moștenește de la părinte`,
 'sdab38385e185e9bf': `Straturi`,
 'sdaf07664dbfc95c5': `Alege o pictogramă…`,
+'sdc4932d8aabb325f': `Piesa următoare`,
 'sdc673e73b5c13aea': `Șterge`,
 'se09e3dc382fe557f': `Adresa URL a imaginii`,
 'se2c449472f2d611e': `Dispunerea containerelor`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Diferență`,
 'seb9a18743f5c0535': `Container gol — adaugă elemente prin bara laterală`,
 'see1a91137da362cf': `Interacțiune`,
+'see2fcaedf9743ec6': `Locație`,
 'sef24caccbd4645ef': `Folie termocontractabilă`,
 'sef5caf7c3cf24b03': `Imagine de substituție`,
 'sf21fb4f4b9e8911f': `Lățime`,

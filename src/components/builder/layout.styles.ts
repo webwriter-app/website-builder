@@ -90,6 +90,7 @@ export const layoutStyles = css`
 
   .canvas {
     flex: 1;
+    min-height: 0;
     padding: 1rem;
     overflow: visible;
     position: relative;
@@ -102,6 +103,13 @@ export const layoutStyles = css`
 
   .canvas.has-nodes {
     border-color: transparent;
+  }
+
+  /* Keep image alternatives readable when a remote image cannot load. */
+  @supports (color: contrast-color(white)) {
+    .canvas img, .canvas .drop-zone {
+      color: contrast-color(var(--canvas-background, white));
+    }
   }
 
   :host(:fullscreen) .canvas {
@@ -122,7 +130,7 @@ export const layoutStyles = css`
     align-items: center;
     justify-content: center;
     font-size: 13px;
-    color: #9ca3af;
+    color: #64748b;
     letter-spacing: 0.01em;
     pointer-events: none;
     user-select: none;
@@ -285,7 +293,7 @@ export const layoutStyles = css`
   .group-count {
     font-size: 0.78rem;
     font-weight: 600;
-    color: #2196f3;
+    color: #1565c0;
     white-space: nowrap;
   }
 
@@ -307,7 +315,7 @@ export const layoutStyles = css`
     padding: 2px 8px;
     border-radius: 6px;
     border: 1px solid var(--sl-color-primary-400);
-    background: #2196f3;
+    background: #1565c0;
     color: white;
     cursor: pointer;
     white-space: nowrap;
@@ -410,6 +418,13 @@ export const layoutStyles = css`
   /* ── Touch ─────────────────────────────────────────────────────────── */
 
   @media (pointer: coarse) {
+    .touch-toolbar-btn::part(base),
+    .view-controls sl-button::part(base) {
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+    }
+
     .layer-row {
       min-height: 44px;
     }
@@ -425,8 +440,11 @@ export const layoutStyles = css`
       flex-wrap: wrap;
     }
 
-    .code-tab {
-      min-height: 36px;
+    .code-tab,
+    .code-header sl-icon-button::part(base) {
+      min-width: 44px;
+      min-height: 44px;
+      box-sizing: border-box;
     }
   }
 
@@ -444,9 +462,17 @@ export const layoutStyles = css`
       padding: 0.5rem;
     }
 
-    /* Keeps the floating toolbar clear of the page in flowing layouts */
-    .layout:not([data-mode="freeform"]) .canvas {
-      padding-top: 5rem;
+    .grid-root, .flex-root, .flow-root {
+      hyphens: auto;
+      overflow-wrap: anywhere;
+    }
+
+    .canvas:has(.floating-toolbar-wrap) {
+      padding-top: 4rem;
+    }
+
+    .canvas:has(.view-controls) {
+      padding-bottom: 4rem;
     }
 
     .group-toolbar {

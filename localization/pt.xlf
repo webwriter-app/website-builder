@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>O ficheiro não pertence ao construtor de sítios Web.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>Localização</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>Faixa anterior</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>Reproduzir</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>Faixa seguinte</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>Volume</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Não foi possível ler este ficheiro. Por favor, tente novamente ou escolha um ficheiro diferente.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>Bu fayl veb-sayt yaratish vositasiga tegishli emas.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>Joylashuv</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>Oldingi trek</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>Ijro etish</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>Keyingi trek</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>Ovoz balandligi</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Faylni o‘qib bo‘lmadi. Qayta urinib ko‘ring yoki boshqa faylni tanlang.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

@@ -48,8 +48,4 @@ export const draggingStyles = css`
     transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
     will-change: transform;
   }
-
-  .flow-item {
-    contain: layout paint; /* reduces repaint scope */
-  }
 `;

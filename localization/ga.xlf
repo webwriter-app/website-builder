@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>Ní comhad de chuid an uirlis tógála suíomhanna gréasáin é seo.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>Suíomh</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>An rian roimhe seo</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>Seinn</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>An chéad rian eile</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>Airde na fuaime</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Níorbh fhéidir an comhad a léamh. Bain triail eile as nó roghnaigh comhad eile.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

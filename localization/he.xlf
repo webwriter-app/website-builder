@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>הקובץ אינו קובץ של כלי בניית האתרים.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>מיקום</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>הרצועה הקודמת</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>הפעלה</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>הרצועה הבאה</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>עוצמת קול</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>לא ניתן לקרוא את הקובץ. נסו שוב או בחרו קובץ אחר.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

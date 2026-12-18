@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Não foi possível ler este ficheiro. Por favor, tente novamente ou escolha um ficheiro diferente.`,
       'hee3c66c7df58c59e': html`Mantenha <kbd>T</kbd> premido para ocultar temporariamente a barra de ferramentas flutuante.`,
 's0312976fe9da5951': `Botão`,
 's03c44f5a1b0581d4': `selecionado`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Parágrafo`,
 's5a053ed77fa9c1bc': `Alinhar-se`,
 's5ada999b33ccc808': `Inserir`,
+'s5b528a7f6c0c40af': `Volume`,
 's5bf5477d6a2ad856': `Cor de fundo`,
 's5d838598f78157f2': `Carvão vegetal`,
 's5d929ff1619ac0c9': `Pesquisar`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Rótulo do botão`,
 's98b1cb8fb62909ec': `Grupo`,
 's9abadcc828884d7b': `Área de texto`,
+'s9c2cfded8ecff47f': `Faixa anterior`,
 's9d1a9174ca15faad': `Escolha o tipo de letra`,
 's9d8b8aa2b404c2c8': `Definições`,
 's9f35b422aa707a80': `Colunas lado a lado com largura igual`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Redefinir tipo de letra`,
 'sc7cae0914551bb10': `Link para reiniciar`,
 'scace072bef961918': `Linhas`,
+'scd105819b5a10243': `Reproduzir`,
 'sd23ee5e66df8400a': `Direção`,
 'sd2b47d8cc09e0dfe': `Nome do ícone (opcional)`,
 'sd5b036cc13fb77b4': `Botão de reinicialização`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `herdar do pai`,
 'sdab38385e185e9bf': `Camadas`,
 'sdaf07664dbfc95c5': `Escolher ícone…`,
+'sdc4932d8aabb325f': `Faixa seguinte`,
 'sdc673e73b5c13aea': `Apagar`,
 'se09e3dc382fe557f': `URL da imagem`,
 'se2c449472f2d611e': `Disposição dos contentores`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Lacuna`,
 'seb9a18743f5c0535': `Contenedor vazio — adicione itens através da barra lateral`,
 'see1a91137da362cf': `Interagir`,
+'see2fcaedf9743ec6': `Localização`,
 'sef24caccbd4645ef': `Filme retrátil`,
 'sef5caf7c3cf24b03': `Imagem provisória`,
 'sf21fb4f4b9e8911f': `Largura`,

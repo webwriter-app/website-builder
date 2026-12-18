@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Bu dosya okunamadı. Lütfen tekrar deneyin veya farklı bir dosya seçin.`,
       'hee3c66c7df58c59e': html`Kayan araç çubuğunu geçici olarak gizlemek için <kbd>T</kbd> tuşunu basılı tut.`,
 's0312976fe9da5951': `Düğme`,
 's03c44f5a1b0581d4': `seçilen`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Paragraf`,
 's5a053ed77fa9c1bc': `Kendini hizala`,
 's5ada999b33ccc808': `Ekle`,
+'s5b528a7f6c0c40af': `Ses düzeyi`,
 's5bf5477d6a2ad856': `Arka plan rengi`,
 's5d838598f78157f2': `Kömür`,
 's5d929ff1619ac0c9': `Arama`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Düğme etiketi`,
 's98b1cb8fb62909ec': `Grup`,
 's9abadcc828884d7b': `Metin alanı`,
+'s9c2cfded8ecff47f': `Önceki parça`,
 's9d1a9174ca15faad': `Yazı tipini seç`,
 's9d8b8aa2b404c2c8': `Ayarlar`,
 's9f35b422aa707a80': `Aynı genişlikte yan yana sütunlar`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Yazı tipini sıfırla`,
 'sc7cae0914551bb10': `Bağlantıyı sıfırla`,
 'scace072bef961918': `Satırlar`,
+'scd105819b5a10243': `Oynat`,
 'sd23ee5e66df8400a': `Yön`,
 'sd2b47d8cc09e0dfe': `Simge adı (isteğe bağlı)`,
 'sd5b036cc13fb77b4': `Sıfırla düğmesi`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `üst öğeyi devral`,
 'sdab38385e185e9bf': `Katmanlar`,
 'sdaf07664dbfc95c5': `Simge seç…`,
+'sdc4932d8aabb325f': `Sonraki parça`,
 'sdc673e73b5c13aea': `Sil`,
 'se09e3dc382fe557f': `Resim URL'si`,
 'se2c449472f2d611e': `Konteyner düzeni`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Boşluk`,
 'seb9a18743f5c0535': `Boş kutu — kenar çubuğundan öğeler ekleyin`,
 'see1a91137da362cf': `Etkileşim`,
+'see2fcaedf9743ec6': `Konum`,
 'sef24caccbd4645ef': `Esnek büzüşme`,
 'sef5caf7c3cf24b03': `Yer tutucu resim`,
 'sf21fb4f4b9e8911f': `Genişlik`,

@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>ဤဖိုင်သည် ဝက်ဘ်ဆိုက်တည်ဆောက်သည့် ကိရိယာ၏ ဖိုင်မဟုတ်ပါ။</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>တည်နေရာ</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>ယခင်အသံဖိုင်</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>ဖွင့်ရန်</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>နောက်အသံဖိုင်</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>အသံအတိုးအကျယ်</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>ဤဖိုင်ကို ဖတ်မရပါ။ ထပ်ကြိုးစားပါ သို့မဟုတ် အခြားဖိုင်ကို ရွေးပါ။</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

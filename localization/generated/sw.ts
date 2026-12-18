@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Faili haikuweza kusomwa. Jaribu tena au uchague faili nyingine.`,
       'hee3c66c7df58c59e': html`Shikilia <kbd>T</kbd> ili kuficha kwa muda upau wa vidhibiti unaoelea.`,
 's0312976fe9da5951': `Kitufe`,
 's03c44f5a1b0581d4': `vilivyochaguliwa`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Aya`,
 's5a053ed77fa9c1bc': `Mpangilio wa kipengee`,
 's5ada999b33ccc808': `Ingiza`,
+'s5b528a7f6c0c40af': `Kiwango cha sauti`,
 's5bf5477d6a2ad856': `Rangi ya mandharinyuma`,
 's5d838598f78157f2': `Kijivu cha makaa`,
 's5d929ff1619ac0c9': `Tafuta`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Lebo ya kitufe`,
 's98b1cb8fb62909ec': `Weka katika kundi`,
 's9abadcc828884d7b': `Sehemu ya maandishi`,
+'s9c2cfded8ecff47f': `Wimbo uliotangulia`,
 's9d1a9174ca15faad': `Chagua fonti`,
 's9d8b8aa2b404c2c8': `Mipangilio`,
 's9f35b422aa707a80': `Safu wima mbili zenye upana sawa kando kwa kando`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Weka upya fonti`,
 'sc7cae0914551bb10': `Weka upya kiungo`,
 'scace072bef961918': `Safu mlalo`,
+'scd105819b5a10243': `Cheza`,
 'sd23ee5e66df8400a': `Mwelekeo`,
 'sd2b47d8cc09e0dfe': `Jina la aikoni (si lazima)`,
 'sd5b036cc13fb77b4': `Weka upya kitufe`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `Tumia mpangilio wa kisanduku mama`,
 'sdab38385e185e9bf': `Tabaka`,
 'sdaf07664dbfc95c5': `Chagua aikoni…`,
+'sdc4932d8aabb325f': `Wimbo unaofuata`,
 'sdc673e73b5c13aea': `Futa`,
 'se09e3dc382fe557f': `URL ya picha`,
 'se2c449472f2d611e': `Mpangilio wa kisanduku`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Nafasi kati ya vipengee`,
 'seb9a18743f5c0535': `Kisanduku hakina kitu — ongeza vijenzi kupitia utepe wa kando`,
 'see1a91137da362cf': `Tumia`,
+'see2fcaedf9743ec6': `Mahali`,
 'sef24caccbd4645ef': `Kipimo cha kusinyaa`,
 'sef5caf7c3cf24b03': `Picha ya muda`,
 'sf21fb4f4b9e8911f': `Upana`,

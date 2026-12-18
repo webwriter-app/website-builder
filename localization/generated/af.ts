@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Hierdie lêer kon nie gelees word nie. Probeer weer of kies ’n ander lêer.`,
       'hee3c66c7df58c59e': html`Hou <kbd>T</kbd> in om die nutsbalkoorleg tydelik te versteek.`,
 's0312976fe9da5951': `Knoppie`,
 's03c44f5a1b0581d4': `gekies`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Paragraaf`,
 's5a053ed77fa9c1bc': `Belyn self`,
 's5ada999b33ccc808': `Voeg in`,
+'s5b528a7f6c0c40af': `Volume`,
 's5bf5477d6a2ad856': `Agtergrondkleur`,
 's5d838598f78157f2': `Houtskool`,
 's5d929ff1619ac0c9': `Soek`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Knoppie-etiket`,
 's98b1cb8fb62909ec': `Groepeer`,
 's9abadcc828884d7b': `Teksarea`,
+'s9c2cfded8ecff47f': `Vorige snit`,
 's9d1a9174ca15faad': `Kies font`,
 's9d8b8aa2b404c2c8': `Instellings`,
 's9f35b422aa707a80': `Kolomme langs mekaar met gelyke breedte`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Herstel font`,
 'sc7cae0914551bb10': `Herstel skakel`,
 'scace072bef961918': `Rye`,
+'scd105819b5a10243': `Speel`,
 'sd23ee5e66df8400a': `Rigting`,
 'sd2b47d8cc09e0dfe': `Ikoonnaam (opsioneel)`,
 'sd5b036cc13fb77b4': `Herstel knoppie`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `inherit parent`,
 'sdab38385e185e9bf': `Lae`,
 'sdaf07664dbfc95c5': `Kies ikoon…`,
+'sdc4932d8aabb325f': `Volgende snit`,
 'sdc673e73b5c13aea': `Vee uit`,
 'se09e3dc382fe557f': `Beeld-URL`,
 'se2c449472f2d611e': `Houeruitleg`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Spasie`,
 'seb9a18743f5c0535': `Leë houer — voeg items via die sybalk by`,
 'see1a91137da362cf': `Interaksie`,
+'see2fcaedf9743ec6': `Ligging`,
 'sef24caccbd4645ef': `Flex-krimp`,
 'sef5caf7c3cf24b03': `Plekhouerbeeld`,
 'sf21fb4f4b9e8911f': `Breedte`,

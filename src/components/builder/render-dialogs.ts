@@ -1,3 +1,4 @@
+import { iconSource } from "../icon-source";
 import { html } from "lit";
 import type SlDialog from "@shoelace-style/shoelace/dist/components/dialog/dialog.js";
 import type { WebwriterWebsiteBuilder } from "../../widgets/webwriter-website-builder";
@@ -126,7 +127,7 @@ function renderIconVirtualGrid(host: WebwriterWebsiteBuilder, items: string[]) {
               host.requestUpdate();
             }}
           >
-            <sl-icon name=${name} style="color:${host.iconDraftColor};"></sl-icon>
+            <sl-icon .src=${iconSource(name)} style="color:${host.iconDraftColor};"></sl-icon>
             <span class="fallback">${name.slice(0, 2)}</span>
           </button>
         `;

@@ -1,4 +1,5 @@
 import { html } from "lit";
+import { mediaSettings } from "./media-settings";
 import type { BuilderComponent } from "../builder-component";
 
 const PLACEHOLDER_AUDIO =
@@ -52,58 +53,7 @@ export const AudioComponent: BuilderComponent = {
     },
   ],
 
-  // Upload + reset grouped consistently with other media components
-  settings: ({ setData }, msg) => {
-    const onFileChange = (e: Event) => {
-      const input = e.currentTarget as HTMLInputElement;
-      const file = input.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith("audio/")) return;
-
-      const reader = new FileReader();
-      reader.onload = () =>
-        setData({ src: String(reader.result ?? PLACEHOLDER_AUDIO) });
-      reader.readAsDataURL(file);
-
-      input.value = "";
-    };
-
-    const resetToPlaceholder = () => setData({ src: PLACEHOLDER_AUDIO });
-
-    return html`
-      <div style="margin-top: 1rem">
-        <h2 style="margin-top: 0">${msg("Audio")}</h2>
-
-        <div class="setting-row">
-          <label
-            style="
-              display: block;
-              font-size: var(--sl-input-label-font-size-medium);
-              color: var(--sl-color-neutral-700);
-              margin-bottom: 0.25rem;
-            "
-          >
-            ${msg("Upload Audio")}
-          </label>
-
-          <input
-            type="file"
-            accept="audio/*"
-            @change=${onFileChange}
-            style="display:block; width:100%; box-sizing:border-box;"
-          />
-        </div>
-
-        <div class="setting-row">
-          <sl-button
-            size="small"
-            variant="default"
-            @click=${resetToPlaceholder}
-          >
-            ${msg("Reset to placeholder")}
-          </sl-button>
-        </div>
-      </div>
-    `;
-  },
+  settings: (ctx, msg) => mediaSettings(
+    ctx, msg, "audio", msg("Audio"), msg("Upload Audio"), { src: PLACEHOLDER_AUDIO },
+  ),
 };

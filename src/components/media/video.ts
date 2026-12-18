@@ -1,4 +1,5 @@
 import { html } from "lit";
+import { mediaSettings } from "./media-settings";
 import type { BuilderComponent } from "../builder-component";
 
 /**
@@ -126,58 +127,7 @@ export const VideoComponent: BuilderComponent = {
     },
   ],
 
-  // Upload and reset belong into custom settings
-  settings: ({ setData }, msg) => {
-    const onFileChange = (e: Event) => {
-      const input = e.currentTarget as HTMLInputElement;
-      const file = input.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith("video/")) return;
-
-      const reader = new FileReader();
-      reader.onload = () =>
-        setData({ src: String(reader.result ?? PLACEHOLDER_VIDEO) });
-      reader.readAsDataURL(file);
-
-      input.value = "";
-    };
-
-    const resetToPlaceholder = () => setData({ src: PLACEHOLDER_VIDEO });
-
-    return html`
-      <div style="margin-top: 1rem">
-        <h2 style="margin-top: 0">${msg("Video")}</h2>
-
-        <div class="setting-row">
-          <label
-            style="
-              display: block;
-              font-size: var(--sl-input-label-font-size-medium);
-              color: var(--sl-color-neutral-700);
-              margin-bottom: 0.25rem;
-            "
-          >
-            ${msg("Upload Video")}
-          </label>
-
-          <input
-            type="file"
-            accept="video/*"
-            @change=${onFileChange}
-            style="display:block; width:100%; box-sizing:border-box;"
-          />
-        </div>
-
-        <div class="setting-row">
-          <sl-button
-            size="small"
-            variant="default"
-            @click=${resetToPlaceholder}
-          >
-            ${msg("Reset to placeholder")}
-          </sl-button>
-        </div>
-      </div>
-    `;
-  },
+  settings: (ctx, msg) => mediaSettings(
+    ctx, msg, "video", msg("Video"), msg("Upload Video"), { src: PLACEHOLDER_VIDEO },
+  ),
 };

@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>Skedari nuk është nga mjeti për ndërtimin e faqeve të internetit.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>Vendndodhja</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>Kënga e mëparshme</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>Luaj</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>Kënga tjetër</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>Volumi</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Skedari nuk u lexua dot. Provo përsëri ose zgjidh një skedar tjetër.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

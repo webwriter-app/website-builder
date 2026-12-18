@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Tento soubor nelze přečíst. Zkuste to znovu nebo vyberte jiný soubor.`,
       'hee3c66c7df58c59e': html`Podržením klávesy <kbd>T</kbd> dočasně skryjete překryvný panel nástrojů.`,
 's0312976fe9da5951': `Tlačítko`,
 's03c44f5a1b0581d4': `vybrané`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Odstavec`,
 's5a053ed77fa9c1bc': `Srovnat se`,
 's5ada999b33ccc808': `Vložit`,
+'s5b528a7f6c0c40af': `Hlasitost`,
 's5bf5477d6a2ad856': `Barva pozadí`,
 's5d838598f78157f2': `Dřevěné uhlí`,
 's5d929ff1619ac0c9': `Hledat`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Název tlačítka`,
 's98b1cb8fb62909ec': `Skupina`,
 's9abadcc828884d7b': `Textové pole`,
+'s9c2cfded8ecff47f': `Předchozí skladba`,
 's9d1a9174ca15faad': `Vyberte písmo`,
 's9d8b8aa2b404c2c8': `Nastavení`,
 's9f35b422aa707a80': `Sloupce vedle sebe se stejnou šířkou`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Obnovit písmo`,
 'sc7cae0914551bb10': `Odkaz na resetování`,
 'scace072bef961918': `Řádky`,
+'scd105819b5a10243': `Přehrát`,
 'sd23ee5e66df8400a': `Směr`,
 'sd2b47d8cc09e0dfe': `Název ikony (volitelné)`,
 'sd5b036cc13fb77b4': `Tlačítko pro resetování`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `zdědit od rodiče`,
 'sdab38385e185e9bf': `Vrstvy`,
 'sdaf07664dbfc95c5': `Vyberte ikonu…`,
+'sdc4932d8aabb325f': `Další skladba`,
 'sdc673e73b5c13aea': `Odstranit`,
 'se09e3dc382fe557f': `URL obrázku`,
 'se2c449472f2d611e': `Rozložení kontejnerů`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Mezeru`,
 'seb9a18743f5c0535': `Prázdný kontejner – přidejte položky pomocí postranního panelu`,
 'see1a91137da362cf': `Interakce`,
+'see2fcaedf9743ec6': `Poloha`,
 'sef24caccbd4645ef': `Smršťovací fólie`,
 'sef5caf7c3cf24b03': `Náhradní obrázek`,
 'sf21fb4f4b9e8911f': `Šířka`,

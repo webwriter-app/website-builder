@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Fasciculus legi non potuit. Iterum tenta aut alium fasciculum elige.`,
       'hee3c66c7df58c59e': html`<kbd>T</kbd> tene ut instrumentorum vectis superpositum ad tempus abscondas.`,
 's0312976fe9da5951': `Bulla`,
 's03c44f5a1b0581d4': `selectum`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Paragraphus`,
 's5a053ed77fa9c1bc': `Te ipsum ordina`,
 's5ada999b33ccc808': `Insere`,
+'s5b528a7f6c0c40af': `Vis soni`,
 's5bf5477d6a2ad856': `Color fundi`,
 's5d838598f78157f2': `Carbo`,
 's5d929ff1619ac0c9': `Quaere`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Titulus bullae`,
 's98b1cb8fb62909ec': `Collige`,
 's9abadcc828884d7b': `Area textus`,
+'s9c2cfded8ecff47f': `Pars prior`,
 's9d1a9174ca15faad': `Typum elige`,
 's9d8b8aa2b404c2c8': `Optiones`,
 's9f35b422aa707a80': `Duae columnae aequae iuxta positae`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Typum restitue`,
 'sc7cae0914551bb10': `Nexum restitue`,
 'scace072bef961918': `Ordines`,
+'scd105819b5a10243': `Redde`,
 'sd23ee5e66df8400a': `Directio`,
 'sd2b47d8cc09e0dfe': `Nomen iconis (optionale)`,
 'sd5b036cc13fb77b4': `Bullam restitue`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `a parente hereditate accipe`,
 'sdab38385e185e9bf': `Strata`,
 'sdaf07664dbfc95c5': `Iconem elige…`,
+'sdc4932d8aabb325f': `Pars sequens`,
 'sdc673e73b5c13aea': `Dele`,
 'se09e3dc382fe557f': `URL imaginis`,
 'se2c449472f2d611e': `Dispositio vasis`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Intervallum`,
 'seb9a18743f5c0535': `Vas vacuum — res e tabula laterali adde`,
 'see1a91137da362cf': `Interage`,
+'see2fcaedf9743ec6': `Locus`,
 'sef24caccbd4645ef': `Contractio Flex`,
 'sef5caf7c3cf24b03': `Imago locum tenens`,
 'sf21fb4f4b9e8911f': `Latitudo`,

@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Den här filen kunde inte läsas. Försök igen eller välj en annan fil.`,
       'hee3c66c7df58c59e': html`Håll <kbd>T</kbd> nedtryckt för att tillfälligt dölja det flytande verktygsfältet.`,
 's0312976fe9da5951': `Knapp`,
 's03c44f5a1b0581d4': `vald`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Stycke`,
 's5a053ed77fa9c1bc': `Rikta in dig själv`,
 's5ada999b33ccc808': `Infoga`,
+'s5b528a7f6c0c40af': `Volym`,
 's5bf5477d6a2ad856': `Bakgrundsfärg`,
 's5d838598f78157f2': `Träkol`,
 's5d929ff1619ac0c9': `Sök`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Knapptext`,
 's98b1cb8fb62909ec': `Grupp`,
 's9abadcc828884d7b': `Textfält`,
+'s9c2cfded8ecff47f': `Föregående spår`,
 's9d1a9174ca15faad': `Välj typsnitt`,
 's9d8b8aa2b404c2c8': `Inställningar`,
 's9f35b422aa707a80': `Kolumner med samma bredd bredvid varandra`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Återställ teckensnitt`,
 'sc7cae0914551bb10': `Återställ länk`,
 'scace072bef961918': `Rader`,
+'scd105819b5a10243': `Spela upp`,
 'sd23ee5e66df8400a': `Riktning`,
 'sd2b47d8cc09e0dfe': `Ikonens namn (valfritt)`,
 'sd5b036cc13fb77b4': `Återställningsknapp`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `ärva från föräldern`,
 'sdab38385e185e9bf': `Lager`,
 'sdaf07664dbfc95c5': `Välj ikon…`,
+'sdc4932d8aabb325f': `Nästa spår`,
 'sdc673e73b5c13aea': `Ta bort`,
 'se09e3dc382fe557f': `Bildens webbadress`,
 'se2c449472f2d611e': `Containerlayout`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Gap`,
 'seb9a18743f5c0535': `Tom behållare – lägg till objekt via sidofältet`,
 'see1a91137da362cf': `Interagera`,
+'see2fcaedf9743ec6': `Plats`,
 'sef24caccbd4645ef': `Krympslang`,
 'sef5caf7c3cf24b03': `Platshållarbild`,
 'sf21fb4f4b9e8911f': `Bredd`,

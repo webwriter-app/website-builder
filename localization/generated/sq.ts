@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Skedari nuk u lexua dot. Provo përsëri ose zgjidh një skedar tjetër.`,
       'hee3c66c7df58c59e': html`Mbaj <kbd>T</kbd> për ta fshehur përkohësisht mbivendosjen e shiritit të veglave.`,
 's0312976fe9da5951': `Buton`,
 's03c44f5a1b0581d4': `të zgjedhura`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Paragrafi`,
 's5a053ed77fa9c1bc': `Rreshto vetë`,
 's5ada999b33ccc808': `Fut`,
+'s5b528a7f6c0c40af': `Volumi`,
 's5bf5477d6a2ad856': `Ngjyra e sfondit`,
 's5d838598f78157f2': `Qymyr`,
 's5d929ff1619ac0c9': `Kërko`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Etiketa e butonit`,
 's98b1cb8fb62909ec': `Grupo`,
 's9abadcc828884d7b': `Fushë teksti`,
+'s9c2cfded8ecff47f': `Kënga e mëparshme`,
 's9d1a9174ca15faad': `Zgjidh fontin`,
 's9d8b8aa2b404c2c8': `Cilësimet`,
 's9f35b422aa707a80': `Kolona me gjerësi të njëjtë, krah për krah`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Rikthe fontin`,
 'sc7cae0914551bb10': `Rikthe lidhjen`,
 'scace072bef961918': `Rreshtat`,
+'scd105819b5a10243': `Luaj`,
 'sd23ee5e66df8400a': `Drejtimi`,
 'sd2b47d8cc09e0dfe': `Emri i ikonës (opsional)`,
 'sd5b036cc13fb77b4': `Rikthe butonin`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `trashëgo nga prindi`,
 'sdab38385e185e9bf': `Shtresat`,
 'sdaf07664dbfc95c5': `Zgjidh ikonën…`,
+'sdc4932d8aabb325f': `Kënga tjetër`,
 'sdc673e73b5c13aea': `Fshi`,
 'se09e3dc382fe557f': `URL e imazhit`,
 'se2c449472f2d611e': `Paraqitja e kontejnerit`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Hapësira`,
 'seb9a18743f5c0535': `Kontejner bosh — shto elemente nga shiriti anësor`,
 'see1a91137da362cf': `Ndërvepro`,
+'see2fcaedf9743ec6': `Vendndodhja`,
 'sef24caccbd4645ef': `Tkurrja Flex`,
 'sef5caf7c3cf24b03': `Imazh rezervë`,
 'sf21fb4f4b9e8911f': `Gjerësia`,

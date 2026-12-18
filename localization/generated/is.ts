@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ekki tókst að lesa skrána. Reyndu aftur eða veldu aðra skrá.`,
       'hee3c66c7df58c59e': html`Haltu <kbd>T</kbd> inni til að fela verkfærastikuna tímabundið.`,
 's0312976fe9da5951': `Hnappur`,
 's03c44f5a1b0581d4': `valið`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Málsgrein`,
 's5a053ed77fa9c1bc': `Jafna sjálft`,
 's5ada999b33ccc808': `Setja inn`,
+'s5b528a7f6c0c40af': `Hljóðstyrkur`,
 's5bf5477d6a2ad856': `Bakgrunnslitur`,
 's5d838598f78157f2': `Kolsvartur`,
 's5d929ff1619ac0c9': `Leita`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Heiti hnapps`,
 's98b1cb8fb62909ec': `Hópa`,
 's9abadcc828884d7b': `Textasvæði`,
+'s9c2cfded8ecff47f': `Fyrra lag`,
 's9d1a9174ca15faad': `Veldu letur`,
 's9d8b8aa2b404c2c8': `Stillingar`,
 's9f35b422aa707a80': `Jafnbreiðir dálkar hlið við hlið`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Endurstilla letur`,
 'sc7cae0914551bb10': `Endurstilla tengil`,
 'scace072bef961918': `Raðir`,
+'scd105819b5a10243': `Spila`,
 'sd23ee5e66df8400a': `Stefna`,
 'sd2b47d8cc09e0dfe': `Heiti tákns (valfrjálst)`,
 'sd5b036cc13fb77b4': `Endurstilla hnapp`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `arfa frá yfirhluta`,
 'sdab38385e185e9bf': `Lög`,
 'sdaf07664dbfc95c5': `Veldu tákn…`,
+'sdc4932d8aabb325f': `Næsta lag`,
 'sdc673e73b5c13aea': `Eyða`,
 'se09e3dc382fe557f': `Vefslóð myndar`,
 'se2c449472f2d611e': `Uppsetning gáms`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Bil`,
 'seb9a18743f5c0535': `Tómur gámur — bættu við atriðum af hliðarstikunni`,
 'see1a91137da362cf': `Virkja`,
+'see2fcaedf9743ec6': `Staðsetning`,
 'sef24caccbd4645ef': `Flex minnkun`,
 'sef5caf7c3cf24b03': `Varamynd`,
 'sf21fb4f4b9e8911f': `Breidd`,

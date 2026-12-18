@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Faylni o‘qib bo‘lmadi. Qayta urinib ko‘ring yoki boshqa faylni tanlang.`,
       'hee3c66c7df58c59e': html`Asboblar paneli qoplamasini vaqtincha yashirish uchun <kbd>T</kbd> tugmalarini bosib turing.`,
 's0312976fe9da5951': `Tugma`,
 's03c44f5a1b0581d4': `tanlangan`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Xatboshi`,
 's5a053ed77fa9c1bc': `O‘zini tekislash`,
 's5ada999b33ccc808': `Kiritish`,
+'s5b528a7f6c0c40af': `Ovoz balandligi`,
 's5bf5477d6a2ad856': `Fon rangi`,
 's5d838598f78157f2': `Ko‘mirrang`,
 's5d929ff1619ac0c9': `Qidirish`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Tugma yorlig‘i`,
 's98b1cb8fb62909ec': `Guruhlash`,
 's9abadcc828884d7b': `Matn maydoni`,
+'s9c2cfded8ecff47f': `Oldingi trek`,
 's9d1a9174ca15faad': `Shriftni tanlang`,
 's9d8b8aa2b404c2c8': `Sozlamalar`,
 's9f35b422aa707a80': `Yonma-yon teng kenglikdagi ustunlar`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Shriftni tiklash`,
 'sc7cae0914551bb10': `Havolani tiklash`,
 'scace072bef961918': `Qatorlar`,
+'scd105819b5a10243': `Ijro etish`,
 'sd23ee5e66df8400a': `Yo‘nalish`,
 'sd2b47d8cc09e0dfe': `Belgi nomi (ixtiyoriy)`,
 'sd5b036cc13fb77b4': `Tugmani tiklash`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `ota elementdan olish`,
 'sdab38385e185e9bf': `Qatlamlar`,
 'sdaf07664dbfc95c5': `Belgini tanlang…`,
+'sdc4932d8aabb325f': `Keyingi trek`,
 'sdc673e73b5c13aea': `O‘chirish`,
 'se09e3dc382fe557f': `Rasm URL manzili`,
 'se2c449472f2d611e': `Konteyner maketi`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Oraliq`,
 'seb9a18743f5c0535': `Bo‘sh konteyner — yon panel orqali element qo‘shing`,
 'see1a91137da362cf': `O‘zaro ta’sir`,
+'see2fcaedf9743ec6': `Joylashuv`,
 'sef24caccbd4645ef': `Flex qisqarishi`,
 'sef5caf7c3cf24b03': `O‘rinbosar rasm`,
 'sf21fb4f4b9e8911f': `Kenglik`,

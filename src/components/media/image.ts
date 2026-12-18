@@ -1,4 +1,5 @@
 import { html } from "lit";
+import { mediaSettings } from "./media-settings";
 import type { BuilderComponent } from "../builder-component";
 import PLACEHOLDER_SRC from "../../assets/placeholder-image.svg";
 
@@ -24,6 +25,10 @@ export const ImageComponent: BuilderComponent = {
     return html`
       <img
         src=${src}
+        @error=${(event: Event) => {
+          const image = event.currentTarget as HTMLImageElement;
+          if (image.getAttribute("src") !== PLACEHOLDER_SRC) image.src = PLACEHOLDER_SRC;
+        }}
         alt=${alt}
         style="
           display: block;
@@ -99,63 +104,7 @@ export const ImageComponent: BuilderComponent = {
     }
   ],
 
-  // Upload is now grouped with the other image-related controls
-  settings: ({ setData }, msg) => {
-    const onFileChange = (e: Event) => {
-      const input = e.currentTarget as HTMLInputElement;
-      const file = input.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) return;
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        setData({
-          src: String(reader.result ?? PLACEHOLDER_SRC),
-        });
-      };
-      reader.readAsDataURL(file);
-
-      input.value = "";
-    };
-
-    const resetToPlaceholder = () => {
-      setData({ src: PLACEHOLDER_SRC, alt: msg("Placeholder image") });
-    };
-
-    return html`
-      <div style="margin-top: 1rem">
-        <h2 style="margin-top: 0">${msg("Image")}</h2>
-
-        <div class="setting-row">
-          <label
-            style="
-            display: block;
-            font-size: var(--sl-input-label-font-size-medium);
-            color: var(--sl-color-neutral-700);
-            margin-bottom: 0.25rem;
-          "
-          >
-            ${msg("Upload Image")}
-          </label>
-
-          <input
-            type="file"
-            accept="image/*"
-            @change=${onFileChange}
-            style="display:block; width:100%; box-sizing:border-box;"
-          />
-        </div>
-
-        <div class="setting-row">
-          <sl-button
-            size="small"
-            variant="default"
-            @click=${resetToPlaceholder}
-          >
-            ${msg("Reset to placeholder")}
-          </sl-button>
-        </div>
-      </div>
-    `;
-  },
+  settings: (ctx, msg) => mediaSettings(
+    ctx, msg, "image", msg("Image"), msg("Upload Image"), { src: PLACEHOLDER_SRC, alt: msg("Placeholder image") },
+  ),
 };

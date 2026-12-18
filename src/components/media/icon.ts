@@ -1,3 +1,4 @@
+import { iconSource } from "../icon-source";
 import { html } from "lit";
 import type { BuilderComponent } from "../builder-component";
 import "../shoelace-imports";
@@ -47,7 +48,7 @@ export const IconComponent: BuilderComponent = {
         class="icon-wrap"
         style="--icon-size:${size}; --icon-color:${color};"
       >
-        <sl-icon name=${name}></sl-icon>
+        <sl-icon .src=${iconSource(name)}></sl-icon>
       </div>
     `;
   },

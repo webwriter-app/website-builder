@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Hindi mabasa ang file na ito. Subukan muli o pumili ng ibang file.`,
       'hee3c66c7df58c59e': html`Pindutin nang matagal ang <kbd>T</kbd> para pansamantalang itago ang lumulutang na toolbar.`,
 's0312976fe9da5951': `Button`,
 's03c44f5a1b0581d4': `napili`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Talata`,
 's5a053ed77fa9c1bc': `Sariling paghahanay`,
 's5ada999b33ccc808': `Isingit`,
+'s5b528a7f6c0c40af': `Lakas ng tunog`,
 's5bf5477d6a2ad856': `Kulay ng background`,
 's5d838598f78157f2': `Abong uling`,
 's5d929ff1619ac0c9': `Maghanap`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Label ng button`,
 's98b1cb8fb62909ec': `Igrupo`,
 's9abadcc828884d7b': `Patlang ng teksto`,
+'s9c2cfded8ecff47f': `Nakaraang track`,
 's9d1a9174ca15faad': `Pumili ng font`,
 's9d8b8aa2b404c2c8': `Mga setting`,
 's9f35b422aa707a80': `Magkatabing column na magkapantay ang lapad`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `I-reset ang font`,
 'sc7cae0914551bb10': `I-reset ang link`,
 'scace072bef961918': `Mga row`,
+'scd105819b5a10243': `I-play`,
 'sd23ee5e66df8400a': `Direksiyon`,
 'sd2b47d8cc09e0dfe': `Pangalan ng icon (opsiyonal)`,
 'sd5b036cc13fb77b4': `I-reset ang button`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `Sundin ang panlabas na lalagyan`,
 'sdab38385e185e9bf': `Mga layer`,
 'sdaf07664dbfc95c5': `Pumili ng icon…`,
+'sdc4932d8aabb325f': `Susunod na track`,
 'sdc673e73b5c13aea': `Tanggalin`,
 'se09e3dc382fe557f': `URL ng larawan`,
 'se2c449472f2d611e': `Layout ng lalagyan`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Agwat`,
 'seb9a18743f5c0535': `Walang laman ang lalagyan — magdagdag ng mga item mula sa sidebar`,
 'see1a91137da362cf': `Makipag-ugnayan`,
+'see2fcaedf9743ec6': `Lokasyon`,
 'sef24caccbd4645ef': `Sukat ng pagliit`,
 'sef5caf7c3cf24b03': `Pansamantalang larawan`,
 'sf21fb4f4b9e8911f': `Lapad`,

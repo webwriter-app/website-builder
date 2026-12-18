@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Denne filen kunne ikke leses. Prøv på nytt, eller velg en annen fil.`,
       'hee3c66c7df58c59e': html`Hold <kbd>T</kbd> nede for å skjule den flytende verktøylinjen midlertidig.`,
 's0312976fe9da5951': `Knapp`,
 's03c44f5a1b0581d4': `valgt`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Avsnitt`,
 's5a053ed77fa9c1bc': `Juster selv`,
 's5ada999b33ccc808': `Sett inn`,
+'s5b528a7f6c0c40af': `Volum`,
 's5bf5477d6a2ad856': `Bakgrunnsfarge`,
 's5d838598f78157f2': `Kull`,
 's5d929ff1619ac0c9': `Søk`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Tekst på knappen`,
 's98b1cb8fb62909ec': `Gruppe`,
 's9abadcc828884d7b': `Tekstfelt`,
+'s9c2cfded8ecff47f': `Forrige spor`,
 's9d1a9174ca15faad': `Velg skrift`,
 's9d8b8aa2b404c2c8': `Innstillinger`,
 's9f35b422aa707a80': `Kolonner med samme bredde side om side`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Tilbakestill skrift`,
 'sc7cae0914551bb10': `Tilbakestill lenke`,
 'scace072bef961918': `Rader`,
+'scd105819b5a10243': `Spill av`,
 'sd23ee5e66df8400a': `Retning`,
 'sd2b47d8cc09e0dfe': `Ikonnavn (valgfritt)`,
 'sd5b036cc13fb77b4': `Tilbakestillingsknapp`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `arve fra foreldre`,
 'sdab38385e185e9bf': `Lag`,
 'sdaf07664dbfc95c5': `Velg ikon…`,
+'sdc4932d8aabb325f': `Neste spor`,
 'sdc673e73b5c13aea': `Slett`,
 'se09e3dc382fe557f': `Bilde-URL`,
 'se2c449472f2d611e': `Plassering av containere`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Gap`,
 'seb9a18743f5c0535': `Tom beholder — legg til elementer via sidepanelet`,
 'see1a91137da362cf': `Interagere`,
+'see2fcaedf9743ec6': `Sted`,
 'sef24caccbd4645ef': `Krympeslange`,
 'sef5caf7c3cf24b03': `Plassholderbilde`,
 'sf21fb4f4b9e8911f': `Bredde`,

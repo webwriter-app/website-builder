@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Faylka lama akhrin karin. Mar kale isku day ama dooro fayl kale.`,
       'hee3c66c7df58c59e': html`Hay <kbd>T</kbd> si ku-meel-gaar ah loo qariyo dul-saarka barta qalabka.`,
 's0312976fe9da5951': `Badhan`,
 's03c44f5a1b0581d4': `la doortay`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Faqrad`,
 's5a053ed77fa9c1bc': `Isu hagaaji nafta`,
 's5ada999b33ccc808': `Geli`,
+'s5b528a7f6c0c40af': `Heerka codka`,
 's5bf5477d6a2ad856': `Midabka asalka`,
 's5d838598f78157f2': `Dhuxul`,
 's5d929ff1619ac0c9': `Raadi`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Calaamadda badhanka`,
 's98b1cb8fb62909ec': `Koox`,
 's9abadcc828884d7b': `Aagga qoraalka`,
+'s9c2cfded8ecff47f': `Codkii hore`,
 's9d1a9174ca15faad': `Dooro far`,
 's9d8b8aa2b404c2c8': `Dejin`,
 's9f35b422aa707a80': `Tiirar isku dhinac ah oo ballacoodu siman yahay`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Dib u celi farta`,
 'sc7cae0914551bb10': `Dib u celi xiriirka`,
 'scace072bef961918': `Safaf`,
+'scd105819b5a10243': `Daar`,
 'sd23ee5e66df8400a': `Jihada`,
 'sd2b47d8cc09e0dfe': `Magaca astaanta (ikhtiyaari)`,
 'sd5b036cc13fb77b4': `Dib u celi badhanka`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `Ka dhaxal waalidka`,
 'sdab38385e185e9bf': `Lakabyo`,
 'sdaf07664dbfc95c5': `Dooro astaanta…`,
+'sdc4932d8aabb325f': `Codka xiga`,
 'sdc673e73b5c13aea': `Tirtir`,
 'se09e3dc382fe557f': `URL-ka sawirka`,
 'se2c449472f2d611e': `Qaabaynta weelka`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Farqi`,
 'seb9a18743f5c0535': `Weel madhan — walxo ku dar dhinaca`,
 'see1a91137da362cf': `La falgal`,
+'see2fcaedf9743ec6': `Goobta`,
 'sef24caccbd4645ef': `Yaraynta Flex`,
 'sef5caf7c3cf24b03': `Sawir meel-buuxin ah`,
 'sf21fb4f4b9e8911f': `Ballac`,

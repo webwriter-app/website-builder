@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>ይህ ፋይል የድር ጣቢያ መፍጠሪያው ፋይል አይደለም።</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>አካባቢ</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>ቀዳሚ ትራክ</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>አጫውት</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>ቀጣይ ትራክ</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>የድምፅ መጠን</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>ፋይሉን ማንበብ አልተቻለም። እንደገና ይሞክሩ ወይም ሌላ ፋይል ይምረጡ።</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>
