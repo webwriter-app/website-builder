@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>Tệp này không phải là tệp của công cụ tạo trang web.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>Vị trí</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>Bản nhạc trước</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>Phát</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>Bản nhạc tiếp theo</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>Âm lượng</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Không thể đọc tệp này. Hãy thử lại hoặc chọn tệp khác.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

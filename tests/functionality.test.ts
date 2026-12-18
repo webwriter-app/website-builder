@@ -5,6 +5,7 @@ import { getMochaConfig } from "@webwriter/build/test";
 import "../src/widgets/webwriter-website-builder";
 import { block, cleanup, data, frame, mount, setMode, stage, until } from "./helpers";
 import { moveNodeInOrder } from "../src/model/layout";
+import { iconButtonLabel } from "../src/model/types";
 import validState from "./fixtures/website-builder.json";
 import invalidState from "./fixtures/not-a-builder-file.json";
 
@@ -291,6 +292,100 @@ describe("<webwriter-website-builder>", function () {
     });
   });
 
+  describe("media uploads", function () {
+    const image = (size: number) => new File([
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"></svg>`,
+    ], "picture.svg", { type: "image/svg+xml" });
+
+    async function picker(type: string) {
+      const w = await mount(true);
+      w.setActiveNodes(["first", "second"].map((id, order) => ({
+        id, type, order, data: { src: "data:,original", alt: "Preserved" },
+      })));
+      w.selectNodeId("first");
+      await w.updateComplete;
+      const input = w.shadowRoot!.querySelector<HTMLInputElement>('input[type="file"]')!;
+      input.addEventListener("invalid", event => event.preventDefault());
+      const choose = (file: File) => {
+        const files = new DataTransfer();
+        files.items.add(file);
+        input.files = files.files;
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      };
+      return { w, input, choose };
+    }
+
+    for (const kind of ["image", "audio", "video"]) {
+      it(`labels the ${kind} picker and rejects oversized or mislabeled files without changing the source`, async function () {
+        const { w, input, choose } = await picker(kind);
+        assert.equal(input.accept, kind + "/*");
+        assert.match(input.labels![0].textContent!.trim(), new RegExp("Upload " + kind, "i"));
+        const type = { type: kind + "/" + (kind === "image" ? "png" : "mp4") };
+        const oversize = new File(["small"], "too-large", type);
+        Object.defineProperty(oversize, "size", { value: 8 * 1024 * 1024 + 1 });
+        const read = FileReader.prototype.readAsDataURL;
+        let reads = 0;
+        FileReader.prototype.readAsDataURL = function (file) { reads++; read.call(this, file); };
+        try {
+          choose(oversize);
+          await until(() => input.validationMessage.includes("8 MiB"), "the size limit");
+          assert.equal(reads, 0);
+        } finally { FileReader.prototype.readAsDataURL = read; }
+        choose(new File(["not media"], "bad", type));
+        await until(() => input.validity.customError, "content error");
+        assert.include(input.validationMessage, input.accept);
+        assert.equal(w.activeNodes[0].data.src, "data:,original");
+      });
+    }
+
+    it("checks image pixels and recovers after a rejected selection", async function () {
+      const { w, input, choose } = await picker("image");
+      choose(image(4001));
+      await until(() => input.validationMessage.includes("16 MP"), "the pixel limit");
+      assert.equal(w.activeNodes[0].data.src, "data:,original");
+      choose(image(2));
+      assert.isTrue(input.validity.valid);
+      await until(() => String(data(w).orderedNodes[0].data.src).startsWith("data:image/svg+xml"), "embedded image");
+      assert.equal(w.activeNodes[0].data.alt, "Preserved");
+      assert.isTrue(input.isConnected, "preserve keyboard focus by keeping the same control");
+      assert.equal(input.value, "");
+    });
+
+    it("ignores an earlier image read after a new pick or a selection change", async function () {
+      const { w, input, choose } = await picker("image");
+      const read = FileReader.prototype.readAsDataURL;
+      const pending: (() => Promise<void>)[] = [];
+      FileReader.prototype.readAsDataURL = function (file) {
+        pending.push(() => new Promise(resolve => {
+          this.addEventListener("loadend", () => resolve());
+          read.call(this, file);
+        }));
+      };
+      try {
+        choose(image(1));
+        await until(() => pending.length === 1, "first read");
+        choose(image(2));
+        await until(() => pending.length === 2, "second read");
+        await pending[0]();
+        await frame();
+        assert.equal(w.activeNodes[0].data.src, "data:,original");
+        w.selectNodeId("second");
+        await w.updateComplete;
+        await pending[1]();
+        await frame();
+        choose(image(3));
+        await until(() => pending.length === 3, "third read");
+        w.remove();
+        assert.isFalse(input.isConnected);
+        stage.append(w);
+        await w.updateComplete;
+        await pending[2]();
+        await frame();
+        assert.isTrue(w.activeNodes.every(node => node.data.src === "data:,original"));
+      } finally { FileReader.prototype.readAsDataURL = read; }
+    });
+  });
+
   describe("presentation", function () {
     it("follows the document theme", async function () {
       stage.style.cssText = "--ww-text-color: rgb(10, 20, 30); --ww-font-family: Georgia, serif; --ww-theme-accent-1: rgb(200, 50, 60)";
@@ -306,6 +401,60 @@ describe("<webwriter-website-builder>", function () {
       const toggle = w.shadowRoot!.querySelector<HTMLElement>(".toolbar-toggle")!;
       assert.equal(getComputedStyle(toggle).backgroundColor, "rgb(200, 50, 60)", "toolbar uses the accent");
       stage.style.cssText = "";
+    });
+
+    it("keeps the starter page clear of the toolbars at 300 pixels", async function () {
+      stage.style.width = "300px";
+      try {
+        const w = await mount(true);
+        const root = w.shadowRoot!;
+        const box = (selector: string) => root.querySelector(selector)!.getBoundingClientRect();
+        const page = root.querySelector<HTMLElement>(".flex-root")!;
+        assert.isAtMost(page.scrollWidth, page.clientWidth + 1);
+        assert.isAtMost(box(".floating-toolbar-wrap").bottom, box(".flex-root").top);
+        assert.isAtLeast(box(".view-controls").top, box(".flex-root").bottom);
+        for (const control of root.querySelectorAll(".btn-wrap, .link-wrap, .layout-dropdown-btn, .toolbar-toggle")) {
+          const { width, height } = control.getBoundingClientRect();
+          assert.isAtLeast(Math.min(width, height), 24);
+        }
+      } finally {
+        stage.style.width = "";
+      }
+    });
+
+    it("keeps wide authored content reachable by scrolling the page", async function () {
+      const w = await mount(false);
+      const width = w.clientWidth + 200;
+      const paragraph = { id: "wide", type: "paragraph", order: 0, data: { content: "Body", width: width + "px" } };
+      block(w).textContent = JSON.stringify({ layoutMode: "flow", orderedNodes: [paragraph] });
+      const page = await until(() => w.shadowRoot!.querySelector(".flow-root"), "a page with a fixed-width paragraph");
+      assert.isAtLeast(page.scrollWidth, width);
+      assert.isAtMost(w.scrollWidth, w.clientWidth + 1);
+    });
+
+    it("names icon-only controls and supplies text in the icon-free HTML export", async function () {
+      const w = await mount(false);
+      const icons = ["geo-alt", "gear", "skip-start-fill", "play-circle-fill", "skip-end-fill", "volume-up-fill", "cloud-sun"];
+      const labels = ["Location", "Settings", "Previous track", "Play", "Next track", "Volume", "cloud sun"];
+      const orderedNodes = icons.map((icon, order) => ({
+        id: "b" + order, type: "button", order, data: { icon, label: "", borderless: true },
+      }));
+      orderedNodes.push({ id: "text", type: "button", order: icons.length, data: { icon: "gear", label: "My choices", borderless: false } });
+      const state = JSON.stringify({ layoutMode: "flow", orderedNodes });
+      block(w).textContent = state;
+      await until(() => w.shadowRoot!.querySelector('[data-node-id="text"]'), "the named button");
+      const buttons = [...w.shadowRoot!.querySelectorAll<HTMLButtonElement>(".btn-wrap")];
+      assert.deepEqual(buttons.slice(0, -1).map(b => b.getAttribute("aria-label")), labels);
+      assert.isFalse(buttons.at(-1)!.hasAttribute("aria-label"), "use the visible label");
+      for (const button of buttons.slice(0, icons.length)) {
+        const icon = button.querySelector("sl-icon") as HTMLElement & { src: string };
+        await until(() => icon.src?.startsWith("data:image/svg+xml"), "a bundled icon");
+        await until(() => icon.shadowRoot?.querySelector("svg"), "offline icon is displayed");
+      }
+      const file = w.exportHtml();
+      const doc = new DOMParser().parseFromString(await file.text(), "text/html");
+      assert.deepEqual([...doc.querySelectorAll("button")].map(b => b.textContent), [...labels, "My choices"]);
+      assert.equal(block(w).textContent, state, "rendering leaves authored icons and labels intact");
     });
 
     it("keeps the host within 300 and 2100 pixels and exposes parts", async function () {
@@ -344,6 +493,8 @@ describe("<webwriter-website-builder>", function () {
       await until(() => label() !== english, "German picker label");
       assert.isAbove(events, 0, "no optionschange after the language change");
       assert.equal(w.localize.getLocale(), "de");
+      assert.equal(iconButtonLabel("skip-start-fill", w.msg), "Vorheriger Titel");
+      assert.equal(iconButtonLabel("play-circle-fill", w.msg), "Wiedergabe");
       w.setAttribute("lang", "en");
       await until(() => /Hold/.test(hint()), "English again");
       await until(() => label() === english, "English picker label");
@@ -358,17 +509,18 @@ describe("<webwriter-website-builder>", function () {
 
   describe("conversions and signals", function () {
     const asFile = (value: unknown) => new File([JSON.stringify(value)], "state.json", { type: "application/json" });
-    const convert = (w: any, key: string) => (w.constructor as any).convertTo[key];
 
     it("declares the formats it implements", async function () {
       const w = await mount(false) as any;
-      for (const key of Object.keys(w.constructor.convertTo)) assert.isFunction(w[w.constructor.convertTo[key]], key);
-      for (const key of Object.keys(w.constructor.convertFrom)) assert.isFunction(w[w.constructor.convertFrom[key]], key);
+      for (const key of ["importJson", "exportJson", "exportHtml"]) {
+        assert.property(w.options, key);
+        assert.isFunction(w[key], key);
+      }
     });
 
     it("exports the page as an HTML document", async function () {
       const w = await mount(false) as any;
-      const file: File = await w[convert(w, "text/html")]();
+      const file: File = await w.exportHtml();
       assert.equal(file.type, "text/html");
       assert.match(file.name, /\.html$/);
       const text = await file.text();
@@ -380,7 +532,7 @@ describe("<webwriter-website-builder>", function () {
     it("imports a valid file only when the apply function runs", async function () {
       const w = await mount(true) as any;
       const before = w.orderedNodes.length;
-      const apply = await w.importJson(asFile(validState));
+      const apply = await w.importJson([asFile(validState)]);
       assert.equal(w.orderedNodes.length, before, "changed before apply");
       apply();
       assert.equal(w.layoutMode, "flow");
@@ -394,11 +546,11 @@ describe("<webwriter-website-builder>", function () {
       const before = w.orderedNodes.length;
       for (const bad of [invalidState, [1, 2], { orderedNodes: [{ id: 3 }] }]) {
         let message = "";
-        try { await w.importJson(asFile(bad)); } catch (error) { message = (error as Error).message; }
+        try { await w.importJson([asFile(bad)]); } catch (error) { message = (error as Error).message; }
         assert.isAbove(message.length, 0, JSON.stringify(bad));
       }
       let text = "";
-      try { await w.importJson(new File(["{nope"], "x.json")); } catch (error) { text = (error as Error).message; }
+      try { await w.importJson([new File(["{nope"], "x.json")]); } catch (error) { text = (error as Error).message; }
       assert.isAbove(text.length, 0, "invalid JSON");
       assert.equal(w.orderedNodes.length, before, "the widget changed");
     });
@@ -409,7 +561,7 @@ describe("<webwriter-website-builder>", function () {
       assert.equal(file.type, "application/json");
       const exported = await file.text();
       const state = JSON.parse(exported);
-      const apply = await w.importJson(file);
+      const apply = await w.importJson([file]);
       w.setActiveNodes([]);
       w.layoutMode = "grid";
       apply();
@@ -418,25 +570,25 @@ describe("<webwriter-website-builder>", function () {
 
     it("publishes the generated markup as a signal", async function () {
       const w = await mount(true) as any;
-      assert.deepEqual(Object.keys(w.constructor.signals), Object.keys(w.signals), "every published signal is declared");
-      assert.equal(w.constructor.signals.html.shape, "string");
-      await until(() => w.signals.html.get().includes("page--flex"), "the html signal");
-      assert.isString(w.signals.html.get());
-      assert.strictEqual(w.signals.html, w.signals.html, "stable instance");
+      assert.hasAllKeys(w.signals, ["html"]);
+      assert.equal(w.signals.html.shape, "string");
+      await until(() => w.signals.html.signal.get().includes("page--flex"), "the html signal");
+      assert.isString(w.signals.html.signal.get());
+      assert.strictEqual(w.signals.html.signal, w.signals.html.signal, "stable instance");
       w.setActiveNodes([]);
-      await until(() => !w.signals.html.get().includes('class="el"'), "the signal to follow a change");
+      await until(() => !w.signals.html.signal.get().includes('class="el"'), "the signal to follow a change");
     });
 
     it("the html signal is empty while disconnected and returns on reconnect", async function () {
       const w = await mount(true) as any;
-      const signal = w.signals.html;
+      const signal = w.signals.html.signal;
       await until(() => signal.get().includes("page--flex"), "the html signal");
       const parent = w.parentElement as HTMLElement;
       w.remove();
       assert.equal(signal.get(), "");
       parent.append(w);
       await until(() => signal.get().includes("page--flex"), "the signal after reconnecting");
-      assert.strictEqual(w.signals.html, signal, "stable instance");
+      assert.strictEqual(w.signals.html.signal, signal, "stable instance");
     });
 
     it("exports the page with the language of the host", async function () {

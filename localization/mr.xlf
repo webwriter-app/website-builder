@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>ही फाइल वेबसाइट तयार करण्याच्या साधनाची नाही.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>स्थान</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>मागील ट्रॅक</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>प्ले करा</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>पुढील ट्रॅक</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>आवाजाची पातळी</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>ही फाइल वाचता आली नाही. पुन्हा प्रयत्न करा किंवा दुसरी फाइल निवडा.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

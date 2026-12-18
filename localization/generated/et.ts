@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Seda faili ei õnnestunud lugeda. Palun proovi uuesti või vali teine fail.`,
       'hee3c66c7df58c59e': html`Ujuva tööriistariba ajutiseks peitmiseks hoia all klahvi <kbd>T</kbd>.`,
 's0312976fe9da5951': `Nupp`,
 's03c44f5a1b0581d4': `valitud`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Lõik`,
 's5a053ed77fa9c1bc': `Kohanda ise`,
 's5ada999b33ccc808': `Sisesta`,
+'s5b528a7f6c0c40af': `Helitugevus`,
 's5bf5477d6a2ad856': `Taustavärv`,
 's5d838598f78157f2': `Puitkütus`,
 's5d929ff1619ac0c9': `Otsi`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Nupu silt`,
 's98b1cb8fb62909ec': `Rühm`,
 's9abadcc828884d7b': `Tekstiväli`,
+'s9c2cfded8ecff47f': `Eelmine pala`,
 's9d1a9174ca15faad': `Vali kirjasort`,
 's9d8b8aa2b404c2c8': `Seaded`,
 's9f35b422aa707a80': `Ühesuuruste veergudega külg-külje kõrval`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Taasta kirjasuurus`,
 'sc7cae0914551bb10': `Taasta link`,
 'scace072bef961918': `Ridad`,
+'scd105819b5a10243': `Esita`,
 'sd23ee5e66df8400a': `Suund`,
 'sd2b47d8cc09e0dfe': `Ikooni nimi (valikuline)`,
 'sd5b036cc13fb77b4': `Taastamisnupp`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `pärida vanemalt`,
 'sdab38385e185e9bf': `Kihid`,
 'sdaf07664dbfc95c5': `Vali ikoon…`,
+'sdc4932d8aabb325f': `Järgmine pala`,
 'sdc673e73b5c13aea': `Kustuta`,
 'se09e3dc382fe557f': `Pildi URL`,
 'se2c449472f2d611e': `Konteineri paigutus`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Vahe`,
 'seb9a18743f5c0535': `Tühi konteiner – lisa esemeid külgribalt`,
 'see1a91137da362cf': `Suhtle`,
+'see2fcaedf9743ec6': `Asukoht`,
 'sef24caccbd4645ef': `Kutistuv kile`,
 'sef5caf7c3cf24b03': `Asenduspilt`,
 'sf21fb4f4b9e8911f': `Laius`,

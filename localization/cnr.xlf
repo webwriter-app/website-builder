@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>Datoteka ne pripada alatu za izradu veb-sajtova.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>Lokacija</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>Prethodna numera</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>Reprodukuj</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>Sljedeća numera</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>Jačina zvuka</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Datoteka nije mogla da se pročita. Pokušaj ponovo ili izaberi drugu datoteku.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

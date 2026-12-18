@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Il-fajl ma setax jinqara. Erġa’ pprova jew agħżel fajl ieħor.`,
       'hee3c66c7df58c59e': html`Żomm <kbd>T</kbd> biex taħbi temporanjament l-overlay tal-istrixxa tal-għodod.`,
 's0312976fe9da5951': `Buttuna`,
 's03c44f5a1b0581d4': `magħżul`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Paragrafu`,
 's5a053ed77fa9c1bc': `Allinja lilek innifsek`,
 's5ada999b33ccc808': `Daħħal`,
+'s5b528a7f6c0c40af': `Volum`,
 's5bf5477d6a2ad856': `Kulur tal-isfond`,
 's5d838598f78157f2': `Faħam`,
 's5d929ff1619ac0c9': `Fittex`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Tikketta tal-buttuna`,
 's98b1cb8fb62909ec': `Aggruppa`,
 's9abadcc828884d7b': `Żona tat-test`,
+'s9c2cfded8ecff47f': `Silta ta’ qabel`,
 's9d1a9174ca15faad': `Agħżel tipa`,
 's9d8b8aa2b404c2c8': `Settings`,
 's9f35b422aa707a80': `Żewġ kolonni tal-istess wisa’ ħdejn xulxin`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Irrisettja t-tipa`,
 'sc7cae0914551bb10': `Irrisettja l-link`,
 'scace072bef961918': `Ringieli`,
+'scd105819b5a10243': `Doqq`,
 'sd23ee5e66df8400a': `Direzzjoni`,
 'sd2b47d8cc09e0dfe': `Isem tal-ikona (mhux obbligatorju)`,
 'sd5b036cc13fb77b4': `Irrisettja l-buttuna`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `tiret mill-ġenitur`,
 'sdab38385e185e9bf': `Saffi`,
 'sdaf07664dbfc95c5': `Agħżel ikona…`,
+'sdc4932d8aabb325f': `Silta li jmiss`,
 'sdc673e73b5c13aea': `Ħassar`,
 'se09e3dc382fe557f': `URL tal-immaġni`,
 'se2c449472f2d611e': `Disinn tal-kontenitur`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Spazju`,
 'seb9a18743f5c0535': `Kontenitur vojt — żid elementi mill-istrixxa tal-ġenb`,
 'see1a91137da362cf': `Interazzjoni`,
+'see2fcaedf9743ec6': `Post`,
 'sef24caccbd4645ef': `Tiċkin Flex`,
 'sef5caf7c3cf24b03': `Immaġni temporanja`,
 'sf21fb4f4b9e8911f': `Wisa’`,

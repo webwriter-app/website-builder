@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>இது இணையதள உருவாக்கக் கருவியின் கோப்பு அல்ல.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>இடம்</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>முந்தைய ஒலித்தடம்</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>இயக்கு</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>அடுத்த ஒலித்தடம்</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>ஒலியளவு</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>இந்தக் கோப்பைப் படிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது வேறு கோப்பைத் தேர்ந்தெடுக்கவும்.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

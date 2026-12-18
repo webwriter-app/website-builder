@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Faylı oxumaq mümkün olmadı. Yenidən cəhd edin və ya başqa fayl seçin.`,
       'hee3c66c7df58c59e': html`Üzən alətlər panelini müvəqqəti gizlətmək üçün <kbd>T</kbd> düyməsini basılı saxlayın.`,
 's0312976fe9da5951': `Düymə`,
 's03c44f5a1b0581d4': `seçilib`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Abzas`,
 's5a053ed77fa9c1bc': `Bu elementi düzləndir`,
 's5ada999b33ccc808': `Yerləşdir`,
+'s5b528a7f6c0c40af': `Səs səviyyəsi`,
 's5bf5477d6a2ad856': `Fon rəngi`,
 's5d838598f78157f2': `Kömür bozu`,
 's5d929ff1619ac0c9': `Axtar`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Düymənin etiketi`,
 's98b1cb8fb62909ec': `Qruplaşdır`,
 's9abadcc828884d7b': `Mətn sahəsi`,
+'s9c2cfded8ecff47f': `Əvvəlki trek`,
 's9d1a9174ca15faad': `Şrift seçin`,
 's9d8b8aa2b404c2c8': `Parametrlər`,
 's9f35b422aa707a80': `Yan-yana yerləşən eyni enli sütunlar`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Şrifti sıfırla`,
 'sc7cae0914551bb10': `Keçidi sıfırla`,
 'scace072bef961918': `Sətirlər`,
+'scd105819b5a10243': `Səsləndir`,
 'sd23ee5e66df8400a': `İstiqamət`,
 'sd2b47d8cc09e0dfe': `İşarənin adı (istəyə bağlı)`,
 'sd5b036cc13fb77b4': `Düyməni sıfırla`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `Üst konteynerə uyğun`,
 'sdab38385e185e9bf': `Laylar`,
 'sdaf07664dbfc95c5': `İşarə seçin…`,
+'sdc4932d8aabb325f': `Növbəti trek`,
 'sdc673e73b5c13aea': `Sil`,
 'se09e3dc382fe557f': `Şəklin URL-si`,
 'se2c449472f2d611e': `Konteynerin düzülüşü`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Ara məsafə`,
 'seb9a18743f5c0535': `Konteyner boşdur — elementləri yan paneldən əlavə edin`,
 'see1a91137da362cf': `Qarşılıqlı əlaqə`,
+'see2fcaedf9743ec6': `Məkan`,
 'sef24caccbd4645ef': `Kiçilmə əmsalı`,
 'sef5caf7c3cf24b03': `Yer tutan şəkil`,
 'sf21fb4f4b9e8911f': `En`,

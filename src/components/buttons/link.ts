@@ -1,3 +1,4 @@
+import { iconSource } from "../icon-source";
 import { html } from "lit";
 import type { BuilderComponent } from "../builder-component";
 import "../shoelace-imports";
@@ -29,6 +30,9 @@ export const LinkComponent: BuilderComponent = {
           align-items: center;
           gap: 0.4rem;
           padding: 0.4rem 0.6rem;
+          box-sizing: border-box;
+          max-width: 100%;
+          overflow-wrap: anywhere;
           border-radius: 4px;
           color: #2563eb;
           text-decoration: none;
@@ -36,23 +40,34 @@ export const LinkComponent: BuilderComponent = {
           cursor: pointer;
         }
 
+        @supports (color: contrast-color(white)) {
+          .link-wrap {
+            color: color-mix(in srgb, contrast-color(var(--canvas-background, white)) 40%, #3b82f6);
+          }
+        }
+
         .link-wrap:hover {
+          color: #1e40af;
           text-decoration: underline;
           background: #f1f5ff;
         }
 
-        sl-icon {
+        @media (pointer: coarse) {
+          .link-wrap { min-height: 44px; }
+        }
+
+        .link-wrap sl-icon {
           font-size: 1em;
           pointer-events: none;
         }
 
-        span {
+        .link-wrap span {
           pointer-events: none;
         }
       </style>
 
       <a class="link-wrap" href=${href} target="_blank" rel="noopener">
-        ${icon ? html`<sl-icon name=${icon}></sl-icon>` : null}
+        ${icon ? html`<sl-icon .src=${iconSource(icon)}></sl-icon>` : null}
         <span>${label}</span>
       </a>
     `;

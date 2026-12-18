@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>ឯកសារនេះមិនមែនជាឯកសាររបស់ឧបករណ៍បង្កើតគេហទំព័រទេ។</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>ទីតាំង</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>បទមុន</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>ចាក់</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>បទបន្ទាប់</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>កម្រិតសំឡេង</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>មិនអាចអានឯកសារនេះបានទេ។ សូមព្យាយាមម្តងទៀត ឬជ្រើសរើសឯកសារផ្សេង។</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

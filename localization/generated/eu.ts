@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Ezin izan da fitxategia irakurri. Saiatu berriro edo aukeratu beste fitxategi bat.`,
       'hee3c66c7df58c59e': html`Eutsi <kbd>T</kbd> tresna-barraren gainjartzea aldi baterako ezkutatzeko.`,
 's0312976fe9da5951': `Botoia`,
 's03c44f5a1b0581d4': `hautatutakoa`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Paragrafoa`,
 's5a053ed77fa9c1bc': `Lerrokatu berez`,
 's5ada999b33ccc808': `Txertatu`,
+'s5b528a7f6c0c40af': `Bolumena`,
 's5bf5477d6a2ad856': `Atzeko planoaren kolorea`,
 's5d838598f78157f2': `Ikatza`,
 's5d929ff1619ac0c9': `Bilatu`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Botoiaren etiketa`,
 's98b1cb8fb62909ec': `Taldekatu`,
 's9abadcc828884d7b': `Testu-area`,
+'s9c2cfded8ecff47f': `Aurreko pista`,
 's9d1a9174ca15faad': `Aukeratu letra-tipoa`,
 's9d8b8aa2b404c2c8': `Ezarpenak`,
 's9f35b422aa707a80': `Zabalera bereko zutabeak elkarren ondoan`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Berrezarri letra-tipoa`,
 'sc7cae0914551bb10': `Berrezarri esteka`,
 'scace072bef961918': `Errenkadak`,
+'scd105819b5a10243': `Erreproduzitu`,
 'sd23ee5e66df8400a': `Norabidea`,
 'sd2b47d8cc09e0dfe': `Ikonoaren izena (aukerakoa)`,
 'sd5b036cc13fb77b4': `Berrezarri botoia`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `heredatu gurasoarengandik`,
 'sdab38385e185e9bf': `Geruzak`,
 'sdaf07664dbfc95c5': `Aukeratu ikonoa…`,
+'sdc4932d8aabb325f': `Hurrengo pista`,
 'sdc673e73b5c13aea': `Ezabatu`,
 'se09e3dc382fe557f': `Irudiaren URL-a`,
 'se2c449472f2d611e': `Edukiontziaren diseinua`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Tartea`,
 'seb9a18743f5c0535': `Edukiontzi hutsa — gehitu elementuak alboko barratik`,
 'see1a91137da362cf': `Elkarrekintza`,
+'see2fcaedf9743ec6': `Kokapena`,
 'sef24caccbd4645ef': `Flex uzkurdura`,
 'sef5caf7c3cf24b03': `Leku-markako irudia`,
 'sf21fb4f4b9e8911f': `Zabalera`,

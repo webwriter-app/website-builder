@@ -1,3 +1,4 @@
+import { checkFileSize } from "@webwriter/widget/messages/shared";
 import { sourceLocale, targetLocales } from "../../localization/generated/locale-codes.js";
 import { LitElementWw, computed, signal } from "@webwriter/lit";
 import { jsonData } from "@webwriter/lit/data";
@@ -26,7 +27,6 @@ import {
   defaultFlexSettings,
   defaultGridSettings,
 } from "../model/types";
-import type { MsgFn } from "@lit/localize";
 import type SlDialog from "@shoelace-style/shoelace/dist/components/dialog/dialog.js";
 import type {
   BuilderNode,
@@ -74,32 +74,23 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
 
   static scopedElements = { ...shoelaceScoped, "ww-icon-picker": WwIconPicker };
 
-  static convertTo = {
-    "text/html": "exportHtml",
-    ".json": "exportJson",
-  };
-
-  static convertFrom = {
-    ".json": "importJson",
-  };
-
-  static signals = {
-    /** The HTML of the page as the code panel shows it, without the CSS; it follows every change. Not stored in the document; empty while the widget is not in one. */
-    html: { shape: "string", label: { _: "Page HTML" } },
-  };
-
-  static actions = {
-    configureBuilder: { label: (widget: { msg: MsgFn }) => widget.msg("Builder settings") },
-    // Keys of the canvas: hidden, they only run from the keyboard.
-    cancel: { shortcut: "Escape", hidden: true },
-    removeSelected: { shortcut: ["Delete", "Backspace"], hidden: true },
-    nudgeUp: { shortcut: "ArrowUp", hidden: true },
-    nudgeDown: { shortcut: "ArrowDown", hidden: true },
-    nudgeLeft: { shortcut: "ArrowLeft", hidden: true },
-    nudgeRight: { shortcut: "ArrowRight", hidden: true },
-    moveEarlier: { shortcut: ["Alt+ArrowUp", "Alt+ArrowLeft"], hidden: true },
-    moveLater: { shortcut: ["Alt+ArrowDown", "Alt+ArrowRight"], hidden: true },
-  };
+  get options() {
+    return {
+      importJson: { type: "file" as const, accept: ".json", label: { _: "Import JSON", de: "JSON importieren" } },
+      exportHtml: { type: "button" as const, label: { _: "Export HTML", de: "HTML exportieren" } },
+      exportJson: { type: "button" as const, label: { _: "Export JSON", de: "JSON exportieren" } },
+      configureBuilder: { type: "button" as const, label: this.msg("Builder settings") },
+      // Keys of the canvas: hidden, they only run from the keyboard.
+      cancel: { type: "button" as const, shortcut: "Escape", hidden: true },
+      removeSelected: { type: "button" as const, shortcut: ["Delete", "Backspace"], hidden: true },
+      nudgeUp: { type: "button" as const, shortcut: "ArrowUp", hidden: true },
+      nudgeDown: { type: "button" as const, shortcut: "ArrowDown", hidden: true },
+      nudgeLeft: { type: "button" as const, shortcut: "ArrowLeft", hidden: true },
+      nudgeRight: { type: "button" as const, shortcut: "ArrowRight", hidden: true },
+      moveEarlier: { type: "button" as const, shortcut: ["Alt+ArrowUp", "Alt+ArrowLeft"], hidden: true },
+      moveLater: { type: "button" as const, shortcut: ["Alt+ArrowDown", "Alt+ArrowRight"], hidden: true },
+    };
+  }
 
   /** @internal Loads the translations of the widget's controls. */
   localize = localizer(this, {
@@ -249,8 +240,10 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
   #versionCount = 0;
   #connected = signal(false);
   #publishedFor = "";
-  /** @internal The readable signals that `static signals` declares; the HTML is generated when read. */
-  signals = { html: computed(() => (this.#version.get(), this.#connected.get() ? this._generateExport().html : "")) };
+  readonly signals = {
+    /** The HTML of the page as the code panel shows it, without the CSS; it follows every change. Not stored in the document; empty while the widget is not in one. */
+    html: { signal: computed(() => (this.#version.get(), this.#connected.get() ? this._generateExport().html : "")), shape: "string", label: { _: "Page HTML" } },
+  };
 
   #listeners?: AbortController;
 
@@ -346,7 +339,9 @@ export class WebwriterWebsiteBuilder extends LitElementWw {
   }
 
   /** Reads a builder state file; the widget changes only when the returned function runs. */
-  async importJson(file: File) {
+  async importJson([file]: File[]) {
+    // Leave room for an embedded 8 MiB media file encoded as a data URL.
+    await checkFileSize(this, file, 12);
     const text = await readStateFile(file, this.msg("The file is not a website builder file."));
     return () => this._applyState(text);
   }

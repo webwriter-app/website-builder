@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Klarte ikkje å lese fila. Prøv igjen eller vel ei anna fil.`,
       'hee3c66c7df58c59e': html`Hald <kbd>T</kbd> inne for å mellombels skjule verktøylinjeoverlegget.`,
 's0312976fe9da5951': `Knapp`,
 's03c44f5a1b0581d4': `vald`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Avsnitt`,
 's5a053ed77fa9c1bc': `Juster sjølv`,
 's5ada999b33ccc808': `Set inn`,
+'s5b528a7f6c0c40af': `Volum`,
 's5bf5477d6a2ad856': `Bakgrunnsfarge`,
 's5d838598f78157f2': `Kull`,
 's5d929ff1619ac0c9': `Søk`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Knappelabel`,
 's98b1cb8fb62909ec': `Grupper`,
 's9abadcc828884d7b': `Tekstområde`,
+'s9c2cfded8ecff47f': `Førre spor`,
 's9d1a9174ca15faad': `Vel skrifttype`,
 's9d8b8aa2b404c2c8': `Innstillingar`,
 's9f35b422aa707a80': `To kolonnar med same breidd ved sida av kvarandre`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Tilbakestill skrifttype`,
 'sc7cae0914551bb10': `Tilbakestill lenke`,
 'scace072bef961918': `Rader`,
+'scd105819b5a10243': `Spel av`,
 'sd23ee5e66df8400a': `Retning`,
 'sd2b47d8cc09e0dfe': `Ikonnamn (valfritt)`,
 'sd5b036cc13fb77b4': `Tilbakestill knapp`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `arve frå overordna`,
 'sdab38385e185e9bf': `Lag`,
 'sdaf07664dbfc95c5': `Vel ikon…`,
+'sdc4932d8aabb325f': `Neste spor`,
 'sdc673e73b5c13aea': `Slett`,
 'se09e3dc382fe557f': `Bilete-URL`,
 'se2c449472f2d611e': `Oppsett for behaldar`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Avstand`,
 'seb9a18743f5c0535': `Tom behaldar — legg til element via sidepanelet`,
 'see1a91137da362cf': `Samspel`,
+'see2fcaedf9743ec6': `Stad`,
 'sef24caccbd4645ef': `Flex-krymping`,
 'sef5caf7c3cf24b03': `Plasshaldar-bilete`,
 'sf21fb4f4b9e8911f': `Breidd`,

@@ -1,4 +1,4 @@
-import "@shoelace-style/shoelace/dist/themes/light.css";
+import "@webwriter/lit/shoelace.css";
 
 import SlButton from "@shoelace-style/shoelace/dist/components/button/button.component.js";
 import SlInput from "@shoelace-style/shoelace/dist/components/input/input.component.js";
@@ -33,9 +33,3 @@ export const shoelaceScoped = {
   "sl-drawer": SlDrawer,
   "sl-details": SlDetails,
 };
-import { registerIconLibrary } from "@shoelace-style/shoelace/dist/utilities/icon-library.js";
-registerIconLibrary("default", {
-  resolver: (name) =>
-    `https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/${name}.svg`,
-  mutator: (svg) => svg.setAttribute("fill", "currentColor"),
-});

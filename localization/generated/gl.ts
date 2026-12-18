@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Non se puido ler o ficheiro. Téntao de novo ou escolle outro ficheiro.`,
       'hee3c66c7df58c59e': html`Mantén premido <kbd>T</kbd> para ocultar temporalmente a superposición da barra de ferramentas.`,
 's0312976fe9da5951': `Botón`,
 's03c44f5a1b0581d4': `seleccionado`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Parágrafo`,
 's5a053ed77fa9c1bc': `Aliñamento propio`,
 's5ada999b33ccc808': `Inserir`,
+'s5b528a7f6c0c40af': `Volume`,
 's5bf5477d6a2ad856': `Cor de fondo`,
 's5d838598f78157f2': `Carbón`,
 's5d929ff1619ac0c9': `Buscar`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Etiqueta do botón`,
 's98b1cb8fb62909ec': `Agrupar`,
 's9abadcc828884d7b': `Área de texto`,
+'s9c2cfded8ecff47f': `Pista anterior`,
 's9d1a9174ca15faad': `Escolle unha fonte`,
 's9d8b8aa2b404c2c8': `Axustes`,
 's9f35b422aa707a80': `Dúas columnas iguais unha á beira da outra`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Restablecer fonte`,
 'sc7cae0914551bb10': `Restablecer ligazón`,
 'scace072bef961918': `Filas`,
+'scd105819b5a10243': `Reproducir`,
 'sd23ee5e66df8400a': `Dirección`,
 'sd2b47d8cc09e0dfe': `Nome da icona (opcional)`,
 'sd5b036cc13fb77b4': `Restablecer botón`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `herdar do pai`,
 'sdab38385e185e9bf': `Capas`,
 'sdaf07664dbfc95c5': `Escolle unha icona…`,
+'sdc4932d8aabb325f': `Pista seguinte`,
 'sdc673e73b5c13aea': `Eliminar`,
 'se09e3dc382fe557f': `URL da imaxe`,
 'se2c449472f2d611e': `Disposición do contedor`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Espazo`,
 'seb9a18743f5c0535': `Contedor baleiro — engade elementos desde a barra lateral`,
 'see1a91137da362cf': `Interactuar`,
+'see2fcaedf9743ec6': `Localización`,
 'sef24caccbd4645ef': `Redución Flex`,
 'sef5caf7c3cf24b03': `Imaxe de marcador de posición`,
 'sf21fb4f4b9e8911f': `Largura`,

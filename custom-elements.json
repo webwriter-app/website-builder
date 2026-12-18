@@ -46,30 +46,8 @@
             },
             {
               "kind": "field",
-              "name": "convertTo",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ \"text/html\": \"exportHtml\", \".json\": \"exportJson\", }"
-            },
-            {
-              "kind": "field",
-              "name": "convertFrom",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ \".json\": \"importJson\", }"
-            },
-            {
-              "kind": "field",
-              "name": "actions",
-              "type": {
-                "text": "object"
-              },
-              "static": true,
-              "default": "{ configureBuilder: { label: (widget: { msg: MsgFn }) => widget.msg(\"Builder settings\") }, // Keys of the canvas: hidden, they only run from the keyboard. cancel: { shortcut: \"Escape\", hidden: true }, removeSelected: { shortcut: [\"Delete\", \"Backspace\"], hidden: true }, nudgeUp: { shortcut: \"ArrowUp\", hidden: true }, nudgeDown: { shortcut: \"ArrowDown\", hidden: true }, nudgeLeft: { shortcut: \"ArrowLeft\", hidden: true }, nudgeRight: { shortcut: \"ArrowRight\", hidden: true }, moveEarlier: { shortcut: [\"Alt+ArrowUp\", \"Alt+ArrowLeft\"], hidden: true }, moveLater: { shortcut: [\"Alt+ArrowDown\", \"Alt+ArrowRight\"], hidden: true }, }"
+              "name": "options",
+              "readonly": true
             },
             {
               "kind": "method",
@@ -131,9 +109,9 @@
               "name": "importJson",
               "parameters": [
                 {
-                  "name": "file",
+                  "name": "[file]",
                   "type": {
-                    "text": "File"
+                    "text": "File[]"
                   }
                 }
               ],

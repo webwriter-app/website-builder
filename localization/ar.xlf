@@ -668,6 +668,30 @@
   <source>The file is not a website builder file.</source>
   <target>الملف ليس ملفًا صالحًا لأداة إنشاء المواقع.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>الموقع</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>المقطع السابق</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>تشغيل</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>المقطع التالي</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>مستوى الصوت</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>تعذر قراءة هذا الملف. يرجى المحاولة مرة أخرى أو اختيار ملف آخر.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

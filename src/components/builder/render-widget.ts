@@ -93,8 +93,7 @@ export function renderBuilder(host: WebwriterWebsiteBuilder) {
             part="canvas"
             @dragover=${host.drag.onDragOver.bind(host.drag)}
             @drop=${host.drag.onDrop.bind(host.drag)}
-            style="--grid-size:${host.gridSize}px; background:${host
-              .canvasBackground};"
+            style="--grid-size:${host.gridSize}px; --canvas-background:${host.canvasBackground}; background:var(--canvas-background);"
             @click=${(e: MouseEvent) => host.selection.onCanvasClick(e)}
           >
             ${showGridOverlay ? html`<div class="grid-overlay"></div>` : null}

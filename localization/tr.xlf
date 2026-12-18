@@ -668,6 +668,30 @@
   <source>The file is not a website builder file.</source>
   <target>Bu dosya web sitesi oluşturucuya ait değil.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>Konum</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>Önceki parça</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>Oynat</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>Sonraki parça</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>Ses düzeyi</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Bu dosya okunamadı. Lütfen tekrar deneyin veya farklı bir dosya seçin.</target>
+      </trans-unit>
 </body>
   </file>
 </xliff>

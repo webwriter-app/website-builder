@@ -13,8 +13,8 @@ export const floatingToolbarStyles = css`
     align-items: flex-end;
     gap: 13px;
     max-width: calc(100% - 24px);
-    --wb-accent: var(--ww-theme-accent-1, #2196f3);
-    --wb-accent-strong: var(--ww-theme-accent-1, #1976d2);
+    --wb-accent: var(--ww-theme-accent-1, #1565c0);
+    --wb-accent-strong: var(--ww-theme-accent-1, #0d47a1);
     transition: opacity 120ms ease;
   }
 
@@ -95,8 +95,9 @@ export const floatingToolbarStyles = css`
   }
 
   .toolbar-icon-btn {
-    width: 40px;
+    min-width: 40px;
     height: 38px;
+    padding-inline: 5px;
     border-radius: 999px;
     border: none;
     background: transparent;
@@ -115,14 +116,14 @@ export const floatingToolbarStyles = css`
 
   .toolbar-icon-btn:hover {
     background: #f0f7ff;
-    color: #1976d2;
+    color: #0d47a1;
   }
   .toolbar-icon-btn.search-btn {
-    color: #2196f3;
+    color: #1565c0;
   }
   .toolbar-icon-btn.search-btn:hover {
     background: #e3f2fd;
-    color: #2196f3;
+    color: #1565c0;
   }
 
   .toolbar-icon-btn  {
@@ -144,9 +145,9 @@ export const floatingToolbarStyles = css`
   }
 
   .toolbar-icon-btn .tb-label {
-    font-size: 7.5px;
+    font-size: 10px;
+    white-space: nowrap;
     font-weight: 500;
-    opacity: 0.65;
     line-height: 1;
   }
 
@@ -244,7 +245,7 @@ export const floatingToolbarStyles = css`
 
   .layout-dropdown-item:hover {
     background: #f0f7ff;
-    color: #1976d2;
+    color: #0d47a1;
   }
   .layout-dropdown-item.active {
     background: #e3f2fd;
@@ -265,7 +266,7 @@ export const floatingToolbarStyles = css`
     }
 
     .toolbar-icon-btn {
-      width: 44px;
+      min-width: 44px;
       height: 44px;
     }
 
@@ -283,6 +284,11 @@ export const floatingToolbarStyles = css`
   }
 
   @container (max-width: 520px) {
+    .floating-toolbar-wrap:not(:has(.toolbar-pill, .group-toolbar)) {
+      flex-direction: row-reverse;
+      align-items: center;
+    }
+
     .toolbar-top-row {
       height: auto;
       min-height: 36px;

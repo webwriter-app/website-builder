@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Diese Datei konnte nicht gelesen werden. Bitte versuchen Sie es erneut oder wählen Sie eine andere Datei.`,
       'hee3c66c7df58c59e': html`<kbd>T</kbd> gedrückt halten, um die eingeblendete Werkzeugleiste vorübergehend auszublenden.`,
 's0312976fe9da5951': `Button`,
 's03c44f5a1b0581d4': `ausgewählt`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Absatz`,
 's5a053ed77fa9c1bc': `Selbst ausrichten`,
 's5ada999b33ccc808': `Einfügen`,
+'s5b528a7f6c0c40af': `Lautstärke`,
 's5bf5477d6a2ad856': `Hintergrundfarbe`,
 's5d838598f78157f2': `Holzkohle`,
 's5d929ff1619ac0c9': `Suchen`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Button-Beschriftung`,
 's98b1cb8fb62909ec': `Gruppe`,
 's9abadcc828884d7b': `Textfeld`,
+'s9c2cfded8ecff47f': `Vorheriger Titel`,
 's9d1a9174ca15faad': `Schriftart auswählen`,
 's9d8b8aa2b404c2c8': `Einstellungen`,
 's9f35b422aa707a80': `Spalten gleicher Breite nebeneinander`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Schriftart zurücksetzen`,
 'sc7cae0914551bb10': `Link zurücksetzen`,
 'scace072bef961918': `Zeilen`,
+'scd105819b5a10243': `Wiedergabe`,
 'sd23ee5e66df8400a': `Richtung`,
 'sd2b47d8cc09e0dfe': `Iconname (optional)`,
 'sd5b036cc13fb77b4': `Button zurücksetzen`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `von den Eltern erben`,
 'sdab38385e185e9bf': `Ebenen`,
 'sdaf07664dbfc95c5': `Icon auswählen …`,
+'sdc4932d8aabb325f': `Nächster Titel`,
 'sdc673e73b5c13aea': `Löschen`,
 'se09e3dc382fe557f': `Bild-URL`,
 'se2c449472f2d611e': `Container-Layout`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Lücke`,
 'seb9a18743f5c0535': `Leerer Container – Inhalt über die Seitenleiste hinzufügen`,
 'see1a91137da362cf': `Interagieren`,
+'see2fcaedf9743ec6': `Standort`,
 'sef24caccbd4645ef': `Flex-Schrumpfen`,
 'sef5caf7c3cf24b03': `Platzhalterbild`,
 'sf21fb4f4b9e8911f': `Breite`,

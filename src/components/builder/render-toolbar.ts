@@ -132,7 +132,6 @@ function renderLayoutDropdown(
       <button
         class="layout-dropdown-btn"
         type="button"
-        aria-haspopup="true"
         aria-expanded=${host.layoutDropdownOpen ? "true" : "false"}
         @click=${(e: MouseEvent) => {
           e.stopPropagation();
@@ -141,7 +140,7 @@ function renderLayoutDropdown(
         }}
       >
         ${getLayoutLabels(host.msg)[host.layoutMode]}
-        <span class="dd-arrow ${host.layoutDropdownOpen ? "up" : ""}">▼</span>
+        <span aria-hidden="true" class="dd-arrow ${host.layoutDropdownOpen ? "up" : ""}">▼</span>
       </button>
       ${host.layoutDropdownOpen
         ? html`

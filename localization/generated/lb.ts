@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `D’Datei konnt net gelies ginn. Probéier nach eng Kéier oder wiel eng aner Datei.`,
       'hee3c66c7df58c59e': html`<kbd>T</kbd> halen, fir d'Toolbar-Iwwerlag temporär auszeblenden.`,
 's0312976fe9da5951': `Knäppchen`,
 's03c44f5a1b0581d4': `ausgewielt`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Paragraph`,
 's5a053ed77fa9c1bc': `Selwer ausriichten`,
 's5ada999b33ccc808': `Asetzen`,
+'s5b528a7f6c0c40af': `Lautstäerkt`,
 's5bf5477d6a2ad856': `Hannergrondfaarf`,
 's5d838598f78157f2': `Kuel`,
 's5d929ff1619ac0c9': `Sichen`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Knäppchenetikett`,
 's98b1cb8fb62909ec': `Gruppéieren`,
 's9abadcc828884d7b': `Textfeld`,
+'s9c2cfded8ecff47f': `Viregt Lidd`,
 's9d1a9174ca15faad': `Schrëft auswielen`,
 's9d8b8aa2b404c2c8': `Astellungen`,
 's9f35b422aa707a80': `Gläich breet Kolonnen niewenteneen`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Schrëft zerécksetzen`,
 'sc7cae0914551bb10': `Link zerécksetzen`,
 'scace072bef961918': `Reien`,
+'scd105819b5a10243': `Ofspillen`,
 'sd23ee5e66df8400a': `Richtung`,
 'sd2b47d8cc09e0dfe': `Ikonnumm (optional)`,
 'sd5b036cc13fb77b4': `Knäppchen zerécksetzen`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `vum Elterendeel iwwerhuelen`,
 'sdab38385e185e9bf': `Schichten`,
 'sdaf07664dbfc95c5': `Ikon auswielen…`,
+'sdc4932d8aabb325f': `Nächst Lidd`,
 'sdc673e73b5c13aea': `Läschen`,
 'se09e3dc382fe557f': `Bild-URL`,
 'se2c449472f2d611e': `Container-Layout`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Ofstand`,
 'seb9a18743f5c0535': `Eidele Container — Elementer iwwer d'Säitleescht derbäisetzen`,
 'see1a91137da362cf': `Interagéieren`,
+'see2fcaedf9743ec6': `Standuert`,
 'sef24caccbd4645ef': `Flex-Schrumpfen`,
 'sef5caf7c3cf24b03': `Plazhalterbild`,
 'sf21fb4f4b9e8911f': `Breet`,

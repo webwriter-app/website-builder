@@ -298,14 +298,7 @@
       "sw": "Kiunda tovuti",
       "ha": "Mai Gina Shafukan Yanar Gizo",
       "af": "Webwerfbouer"
-    },
-    "importFormats": [
-      ".json"
-    ],
-    "exportFormats": [
-      "text/html",
-      ".json"
-    ]
+    }
   },
   "./snippets/flex-starter": {
     "label": {

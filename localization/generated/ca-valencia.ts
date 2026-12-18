@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `No s’ha pogut llegir el fitxer. Torna-ho a provar o tria un altre fitxer.`,
       'hee3c66c7df58c59e': html`Mantén premut <kbd>T</kbd> per amagar temporalment la superposició de la barra d’eines.`,
 's0312976fe9da5951': `Botó`,
 's03c44f5a1b0581d4': `seleccionat`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Paràgraf`,
 's5a053ed77fa9c1bc': `Alineació pròpia`,
 's5ada999b33ccc808': `Insereix`,
+'s5b528a7f6c0c40af': `Volum`,
 's5bf5477d6a2ad856': `Color de fons`,
 's5d838598f78157f2': `Carbó`,
 's5d929ff1619ac0c9': `Cerca`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Etiqueta del botó`,
 's98b1cb8fb62909ec': `Agrupa`,
 's9abadcc828884d7b': `Àrea de text`,
+'s9c2cfded8ecff47f': `Pista anterior`,
 's9d1a9174ca15faad': `Tria un tipus de lletra`,
 's9d8b8aa2b404c2c8': `Configuració`,
 's9f35b422aa707a80': `Dues columnes de la mateixa amplada, una al costat de l’altra`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Restableix el tipus de lletra`,
 'sc7cae0914551bb10': `Restableix l’enllaç`,
 'scace072bef961918': `Files`,
+'scd105819b5a10243': `Reprodueix`,
 'sd23ee5e66df8400a': `Direcció`,
 'sd2b47d8cc09e0dfe': `Nom de la icona (opcional)`,
 'sd5b036cc13fb77b4': `Restableix el botó`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `hereta del pare`,
 'sdab38385e185e9bf': `Capes`,
 'sdaf07664dbfc95c5': `Tria una icona…`,
+'sdc4932d8aabb325f': `Pista següent`,
 'sdc673e73b5c13aea': `Suprimeix`,
 'se09e3dc382fe557f': `URL de la imatge`,
 'se2c449472f2d611e': `Distribució del contenidor`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Separació`,
 'seb9a18743f5c0535': `Contenidor buit — afegeix elements des de la barra lateral`,
 'see1a91137da362cf': `Interacció`,
+'see2fcaedf9743ec6': `Ubicació`,
 'sef24caccbd4645ef': `Encongiment Flex`,
 'sef5caf7c3cf24b03': `Imatge de marcador de posició`,
 'sf21fb4f4b9e8911f': `Amplada`,

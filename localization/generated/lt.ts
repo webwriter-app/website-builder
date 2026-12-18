@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Šio failo nepavyko perskaityti. Prašome pabandyti dar kartą arba pasirinkti kitą failą.`,
       'hee3c66c7df58c59e': html`Laikykite nuspaudę <kbd>T</kbd>, kad laikinai paslėptumėte slankiąją įrankių juostą.`,
 's0312976fe9da5951': `Mygtukas`,
 's03c44f5a1b0581d4': `pasirinkta`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Skiltyje`,
 's5a053ed77fa9c1bc': `Suderinti save`,
 's5ada999b33ccc808': `Įterpti`,
+'s5b528a7f6c0c40af': `Garsumas`,
 's5bf5477d6a2ad856': `Fono spalva`,
 's5d838598f78157f2': `Anglis`,
 's5d929ff1619ac0c9': `Paieška`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Mygtuko pavadinimas`,
 's98b1cb8fb62909ec': `Grupė`,
 's9abadcc828884d7b': `Teksto laukas`,
+'s9c2cfded8ecff47f': `Ankstesnis takelis`,
 's9d1a9174ca15faad': `Pasirinkite šriftą`,
 's9d8b8aa2b404c2c8': `Nustatymai`,
 's9f35b422aa707a80': `Vienodo pločio stulpeliai, išdėstyti vienas šalia kito`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Atkurti šriftą`,
 'sc7cae0914551bb10': `Atkurti nuorodą`,
 'scace072bef961918': `Eilutės`,
+'scd105819b5a10243': `Leisti`,
 'sd23ee5e66df8400a': `Kryptis`,
 'sd2b47d8cc09e0dfe': `Piktogramos pavadinimas (neprivaloma)`,
 'sd5b036cc13fb77b4': `Atstatymo mygtukas`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `paveldėti iš tėvų`,
 'sdab38385e185e9bf': `Sluoksniai`,
 'sdaf07664dbfc95c5': `Pasirinkite piktogramą…`,
+'sdc4932d8aabb325f': `Kitas takelis`,
 'sdc673e73b5c13aea': `Ištrinti`,
 'se09e3dc382fe557f': `Vaizdo URL`,
 'se2c449472f2d611e': `Konteinerio išdėstymas`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Atotrūkis`,
 'seb9a18743f5c0535': `Tuščias konteineris — pridėkite elementus per šoninę juostą`,
 'see1a91137da362cf': `Sąveika`,
+'see2fcaedf9743ec6': `Vieta`,
 'sef24caccbd4645ef': `Termosusitraukiamoji plėvelė`,
 'sef5caf7c3cf24b03': `Pavietinis paveikslėlis`,
 'sf21fb4f4b9e8911f': `Plotis`,

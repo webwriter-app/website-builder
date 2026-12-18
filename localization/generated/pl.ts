@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Nie można odczytać tego pliku. Spróbuj ponownie lub wybierz inny plik.`,
       'hee3c66c7df58c59e': html`Przytrzymaj <kbd>T</kbd>, aby tymczasowo ukryć pływający pasek narzędzi.`,
 's0312976fe9da5951': `Przycisk`,
 's03c44f5a1b0581d4': `wybrane`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Akapit`,
 's5a053ed77fa9c1bc': `Wyrównaj`,
 's5ada999b33ccc808': `Wstaw`,
+'s5b528a7f6c0c40af': `Głośność`,
 's5bf5477d6a2ad856': `Kolor tła`,
 's5d838598f78157f2': `Węgiel drzewny`,
 's5d929ff1619ac0c9': `Wyszukaj`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Etykieta przycisku`,
 's98b1cb8fb62909ec': `Grupa`,
 's9abadcc828884d7b': `Pole tekstowe`,
+'s9c2cfded8ecff47f': `Poprzedni utwór`,
 's9d1a9174ca15faad': `Wybierz czcionkę`,
 's9d8b8aa2b404c2c8': `Ustawienia`,
 's9f35b422aa707a80': `Kolumny o równej szerokości, umieszczone obok siebie`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Przywróć domyślną czcionkę`,
 'sc7cae0914551bb10': `Link do resetowania`,
 'scace072bef961918': `Wiersze`,
+'scd105819b5a10243': `Odtwórz`,
 'sd23ee5e66df8400a': `Kierunek`,
 'sd2b47d8cc09e0dfe': `Nazwa ikony (opcjonalnie)`,
 'sd5b036cc13fb77b4': `Przycisk resetowania`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `odziedziczyć po klasie nadrzędnej`,
 'sdab38385e185e9bf': `Warstwy`,
 'sdaf07664dbfc95c5': `Wybierz ikonę…`,
+'sdc4932d8aabb325f': `Następny utwór`,
 'sdc673e73b5c13aea': `Usuń`,
 'se09e3dc382fe557f': `Adres URL obrazu`,
 'se2c449472f2d611e': `Układ kontenerów`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Luka`,
 'seb9a18743f5c0535': `Pusty koszyk — dodaj produkty za pomocą paska bocznego`,
 'see1a91137da362cf': `Interakcja`,
+'see2fcaedf9743ec6': `Lokalizacja`,
 'sef24caccbd4645ef': `Folia termokurczliwa`,
 'sef5caf7c3cf24b03': `Obraz zastępczy`,
 'sf21fb4f4b9e8911f': `Szerokość`,

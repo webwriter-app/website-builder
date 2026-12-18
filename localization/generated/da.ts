@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Denne fil kunne ikke læses. Prøv igen, eller vælg en anden fil.`,
       'hee3c66c7df58c59e': html`Hold <kbd>T</kbd> nede for midlertidigt at skjule den flydende værktøjslinje.`,
 's0312976fe9da5951': `Knap`,
 's03c44f5a1b0581d4': `valgt`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Afsnit`,
 's5a053ed77fa9c1bc': `Juster mig selv`,
 's5ada999b33ccc808': `Indsæt`,
+'s5b528a7f6c0c40af': `Lydstyrke`,
 's5bf5477d6a2ad856': `Baggrundsfarve`,
 's5d838598f78157f2': `Trækul`,
 's5d929ff1619ac0c9': `Søg`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Tekst på knap`,
 's98b1cb8fb62909ec': `Gruppe`,
 's9abadcc828884d7b': `Tekstfelt`,
+'s9c2cfded8ecff47f': `Forrige nummer`,
 's9d1a9174ca15faad': `Vælg skrifttype`,
 's9d8b8aa2b404c2c8': `Indstillinger`,
 's9f35b422aa707a80': `Søjler med samme bredde ved siden af hinanden`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Nulstil skrifttype`,
 'sc7cae0914551bb10': `Nulstil link`,
 'scace072bef961918': `Rækker`,
+'scd105819b5a10243': `Afspil`,
 'sd23ee5e66df8400a': `Retning`,
 'sd2b47d8cc09e0dfe': `Ikonnavn (valgfrit)`,
 'sd5b036cc13fb77b4': `Nulstillingsknap`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `arve fra forælder`,
 'sdab38385e185e9bf': `Lag`,
 'sdaf07664dbfc95c5': `Vælg ikon…`,
+'sdc4932d8aabb325f': `Næste nummer`,
 'sdc673e73b5c13aea': `Slet`,
 'se09e3dc382fe557f': `Billedets URL`,
 'se2c449472f2d611e': `Containeropstilling`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Mellemrum`,
 'seb9a18743f5c0535': `Tom beholder — tilføj emner via sidepanelet`,
 'see1a91137da362cf': `Interagere`,
+'see2fcaedf9743ec6': `Placering`,
 'sef24caccbd4645ef': `Varmekrymp`,
 'sef5caf7c3cf24b03': `Pladsholderbillede`,
 'sf21fb4f4b9e8911f': `Bredde`,

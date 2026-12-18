@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>මෙම ගොනුව වෙබ් අඩවි තැනීමේ මෙවලමට අයත් නොවේ.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>ස්ථානය</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>පෙර ධාවන පථය</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>වාදනය කරන්න</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>ඊළඟ ධාවන පථය</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>ශබ්ද මට්ටම</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>මෙම ගොනුව කියවිය නොහැකි විය. නැවත උත්සාහ කරන්න හෝ වෙනත් ගොනුවක් තෝරන්න.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

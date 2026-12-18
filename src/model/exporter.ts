@@ -4,6 +4,7 @@ import type {
   GridSettings,
   LayoutMode,
 } from "./types";
+import { iconButtonLabel } from "./types";
 import { sortedNodes } from "./layout";
 
 // ---------------------------------------------------------------------------
@@ -171,7 +172,8 @@ function componentToNode(n: BuilderNode): HtmlNode {
       const btnParts: string[] = [];
       if (d.labelColor && d.labelColor !== "#0f172a") btnParts.push(`color:${escapeAttr(d.labelColor)}`);
       if (btnParts.length) attrs.style = btnParts.join(";");
-      return el("button", attrs, text(String(d.label ?? "Button")));
+      const label = String(d.label ?? "Button");
+      return el("button", attrs, text(label.trim() ? label : iconButtonLabel(String(d.icon ?? ""))));
     }
 
     case "link": {

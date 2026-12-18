@@ -505,6 +505,30 @@
   <source>The file is not a website builder file.</source>
   <target>Бұл веб-сайт құрастыру құралының файлы емес.</target>
 </trans-unit>
+      <trans-unit id="see2fcaedf9743ec6">
+        <source>Location</source>
+        <target>Орналасқан жері</target>
+      </trans-unit>
+      <trans-unit id="s9c2cfded8ecff47f">
+        <source>Previous track</source>
+        <target>Алдыңғы трек</target>
+      </trans-unit>
+      <trans-unit id="scd105819b5a10243">
+        <source>Play</source>
+        <target>Ойнату</target>
+      </trans-unit>
+      <trans-unit id="sdc4932d8aabb325f">
+        <source>Next track</source>
+        <target>Келесі трек</target>
+      </trans-unit>
+      <trans-unit id="s5b528a7f6c0c40af">
+        <source>Volume</source>
+        <target>Дыбыс деңгейі</target>
+      </trans-unit>
+<trans-unit id="sed50aa23ed358b33">
+        <source>This file could not be read. Please try again or choose a different file.</source>
+        <target>Файлды оқу мүмкін болмады. Қайталап көріңіз немесе басқа файл таңдаңыз.</target>
+      </trans-unit>
 </body>
 </file>
 </xliff>

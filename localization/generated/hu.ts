@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `A fájl nem olvasható. Kérjük, próbálja meg újra, vagy válasszon egy másik fájlt.`,
       'hee3c66c7df58c59e': html`A lebegő eszköztár ideiglenes elrejtéséhez tartsd lenyomva a <kbd>T</kbd> billentyűt.`,
 's0312976fe9da5951': `Gomb`,
 's03c44f5a1b0581d4': `kiválasztott`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Bekezdés`,
 's5a053ed77fa9c1bc': `Összehangolás`,
 's5ada999b33ccc808': `Beillesztés`,
+'s5b528a7f6c0c40af': `Hangerő`,
 's5bf5477d6a2ad856': `Háttérszín`,
 's5d838598f78157f2': `Faszén`,
 's5d929ff1619ac0c9': `Keresés`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Gomb felirata`,
 's98b1cb8fb62909ec': `Csoport`,
 's9abadcc828884d7b': `Szövegmező`,
+'s9c2cfded8ecff47f': `Előző szám`,
 's9d1a9174ca15faad': `Betűtípus kiválasztása`,
 's9d8b8aa2b404c2c8': `Beállítások`,
 's9f35b422aa707a80': `Egyforma szélességű, egymás mellett elhelyezett oszlopok`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Betűtípus visszaállítása`,
 'sc7cae0914551bb10': `Link visszaállítása`,
 'scace072bef961918': `Sorok`,
+'scd105819b5a10243': `Lejátszás`,
 'sd23ee5e66df8400a': `Irány`,
 'sd2b47d8cc09e0dfe': `Ikon neve (opcionális)`,
 'sd5b036cc13fb77b4': `Visszaállítás gomb`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `örökölni a szülőtől`,
 'sdab38385e185e9bf': `Rétegek`,
 'sdaf07664dbfc95c5': `Ikon kiválasztása…`,
+'sdc4932d8aabb325f': `Következő szám`,
 'sdc673e73b5c13aea': `Törlés`,
 'se09e3dc382fe557f': `Kép URL-je`,
 'se2c449472f2d611e': `Konténer elrendezése`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Különbség`,
 'seb9a18743f5c0535': `Üres tároló – tárgyak hozzáadása az oldalsávon keresztül`,
 'see1a91137da362cf': `Interakció`,
+'see2fcaedf9743ec6': `Hely`,
 'sef24caccbd4645ef': `Hőre zsugorodó cső`,
 'sef5caf7c3cf24b03': `Helyőrző kép`,
 'sf21fb4f4b9e8911f': `Szélesség`,

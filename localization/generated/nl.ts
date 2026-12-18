@@ -9,6 +9,7 @@
     /* eslint-disable @typescript-eslint/no-explicit-any */
 
     export const templates = {
+'sed50aa23ed358b33': `Dit bestand kon niet worden gelezen. Probeer het opnieuw of kies een ander bestand.`,
       'hee3c66c7df58c59e': html`Houd <kbd>T</kbd> ingedrukt om de zwevende werkbalk tijdelijk te verbergen.`,
 's0312976fe9da5951': `Knop`,
 's03c44f5a1b0581d4': `geselecteerd`,
@@ -76,6 +77,7 @@
 's599dcd2472c75c19': `Alinea`,
 's5a053ed77fa9c1bc': `Zichzelf afstemmen`,
 's5ada999b33ccc808': `Invoegen`,
+'s5b528a7f6c0c40af': `Volume`,
 's5bf5477d6a2ad856': `Achtergrondkleur`,
 's5d838598f78157f2': `Houtskool`,
 's5d929ff1619ac0c9': `Zoeken`,
@@ -110,6 +112,7 @@
 's96b8133d45d9108b': `Knoptekst`,
 's98b1cb8fb62909ec': `Groep`,
 's9abadcc828884d7b': `Tekstveld`,
+'s9c2cfded8ecff47f': `Vorig nummer`,
 's9d1a9174ca15faad': `Lettertype kiezen`,
 's9d8b8aa2b404c2c8': `Instellingen`,
 's9f35b422aa707a80': `Kolommen van gelijke breedte naast elkaar`,
@@ -146,6 +149,7 @@
 'sc480ad5cd5e098ed': `Lettertype opnieuw instellen`,
 'sc7cae0914551bb10': `Link opnieuw laden`,
 'scace072bef961918': `Rijen`,
+'scd105819b5a10243': `Afspelen`,
 'sd23ee5e66df8400a': `Richting`,
 'sd2b47d8cc09e0dfe': `Icoonnaam (optioneel)`,
 'sd5b036cc13fb77b4': `Resetknop`,
@@ -155,6 +159,7 @@
 'sd95af958ff5ee320': `van de bovenliggende klasse overnemen`,
 'sdab38385e185e9bf': `Lagen`,
 'sdaf07664dbfc95c5': `Kies een pictogram…`,
+'sdc4932d8aabb325f': `Volgend nummer`,
 'sdc673e73b5c13aea': `Verwijderen`,
 'se09e3dc382fe557f': `Afbeeldings-URL`,
 'se2c449472f2d611e': `Indeling van de container`,
@@ -164,6 +169,7 @@
 'seaf97719986faf4f': `Kloof`,
 'seb9a18743f5c0535': `Lege container — voeg items toe via de zijbalk`,
 'see1a91137da362cf': `Interactie`,
+'see2fcaedf9743ec6': `Locatie`,
 'sef24caccbd4645ef': `Krimpfolie`,
 'sef5caf7c3cf24b03': `Plaatshouderafbeelding`,
 'sf21fb4f4b9e8911f': `Breedte`,
